@@ -444,9 +444,9 @@
   "home_slug": "keio-hs",
   "away_slug": "tsukuba",
   "venue": "大井ふ頭中央海浜公園ホッケー競技場メインピッチ",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 2,
+  "away_score": 7,
   "note": "8/9グラウンド不良延期分の再戦"
  },
  {
@@ -1059,9 +1059,9 @@
   "home_slug": "daitobunka",
   "away_slug": "meisei",
   "venue": "大宮けんぽグラウンド1区画サッカー場B面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 3,
+  "away_score": 14,
   "note": ""
  },
  {
@@ -1074,9 +1074,9 @@
   "home_slug": "sophia",
   "away_slug": "tokyo-rika",
   "venue": "大宮けんぽグラウンド1区画サッカー場B面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 6,
+  "away_score": 4,
   "note": "8/9グラウンド不良延期分の再戦"
  },
  {
@@ -1382,21 +1382,6 @@
  {
   "id": "2026-11-08-nihon-vs-komazawa",
   "date": "2026-11-08",
-  "time": "13:40",
-  "category": "3部 Bブロック",
-  "home": "日本大学",
-  "away": "駒澤大学",
-  "home_slug": "nihon",
-  "away_slug": "komazawa",
-  "venue": "大井ふ頭中央海浜公園ホッケー競技場メインピッチ",
-  "status": "played",
-  "home_score": 2,
-  "away_score": 5,
-  "note": ""
- },
- {
-  "id": "2026-11-08-nihon-vs-komazawa",
-  "date": "2026-11-08",
   "time": "17:30",
   "category": "3部 Bブロック",
   "home": "日本大学",
@@ -1464,9 +1449,9 @@
   "home_slug": "dokkyo",
   "away_slug": "tokyo-nodai",
   "venue": "東京大学弥生キャンパス農学部グラウンド",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 4,
+  "away_score": 5,
   "note": "1部2部入れ替え戦"
  },
  {
@@ -1494,9 +1479,9 @@
   "home_slug": "tokyo-rika",
   "away_slug": "keio-hs",
   "venue": "駒沢オリンピック公園総合運動場補助競技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 3,
+  "away_score": 8,
   "note": "8/16分（削除済み）の再戦"
  },
  {
@@ -1509,9 +1494,9 @@
   "home_slug": "josai-kantogakuin",
   "away_slug": "komazawa",
   "venue": "駒沢オリンピック公園総合運動場補助競技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 4,
+  "away_score": 15,
   "note": "8/9グラウンド不良延期分の再戦"
  },
  {
@@ -1524,24 +1509,9 @@
   "home_slug": "hitotsubashi",
   "away_slug": "rikkyo",
   "venue": "江戸川臨海球技場E面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
-  "note": ""
- },
- {
-  "id": "2026-11-28-hitotsubashi-vs-2bubburokku2kurai",
-  "date": "2026-11-28",
-  "time": "14:00",
-  "category": "プレーオフ",
-  "home": "一橋大学",
-  "away": "2部Bブロック2位",
-  "home_slug": "hitotsubashi",
-  "away_slug": "2bubburokku2kurai",
-  "venue": "江戸川臨海球技場E面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 9,
+  "away_score": 5,
   "note": ""
  },
  {
@@ -1554,9 +1524,9 @@
   "home_slug": "gakushuin",
   "away_slug": "kokushikan",
   "venue": "江戸川臨海球技場E面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 3,
+  "away_score": 5,
   "note": ""
  },
  {

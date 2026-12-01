@@ -203,30 +203,30 @@
   {
    "team": "東洋大学",
    "slug": "toyo",
-   "points": 6,
-   "games": 4,
-   "wins": 2,
+   "points": 9,
+   "games": 5,
+   "wins": 3,
    "draws": 0,
    "losses": 2,
-   "gf": 30,
-   "ga": 27,
+   "gf": 39,
+   "ga": 35,
    "rank": 3,
-   "goal_diff": "+3",
-   "goals_for": 30
+   "goal_diff": "+4",
+   "goals_for": 39
   },
   {
    "team": "成蹊大学",
    "slug": "seikei",
    "points": 4,
-   "games": 4,
+   "games": 5,
    "wins": 1,
    "draws": 1,
-   "losses": 2,
-   "gf": 24,
-   "ga": 28,
+   "losses": 3,
+   "gf": 32,
+   "ga": 37,
    "rank": 4,
-   "goal_diff": "-4",
-   "goals_for": 24
+   "goal_diff": "-5",
+   "goals_for": 32
   },
   {
    "team": "明治学院大学",
@@ -417,6 +417,20 @@
  ],
  "3部 Bブロック": [
   {
+   "team": "日本女子大学",
+   "slug": "nihon-joshi",
+   "points": 9,
+   "games": 3,
+   "wins": 3,
+   "draws": 0,
+   "losses": 0,
+   "gf": 30,
+   "ga": 16,
+   "rank": 1,
+   "goal_diff": "+14",
+   "goals_for": 30
+  },
+  {
    "team": "共立女子大学",
    "slug": "kyoritsu-joshi",
    "points": 9,
@@ -426,23 +440,9 @@
    "losses": 1,
    "gf": 38,
    "ga": 28,
-   "rank": 1,
+   "rank": 2,
    "goal_diff": "+10",
    "goals_for": 38
-  },
-  {
-   "team": "日本女子大学",
-   "slug": "nihon-joshi",
-   "points": 6,
-   "games": 2,
-   "wins": 2,
-   "draws": 0,
-   "losses": 0,
-   "gf": 21,
-   "ga": 12,
-   "rank": 2,
-   "goal_diff": "+9",
-   "goals_for": 21
   },
   {
    "team": "東京外国語大学",
@@ -476,15 +476,15 @@
    "team": "大妻女子大学",
    "slug": "otsuma",
    "points": 1,
-   "games": 3,
+   "games": 4,
    "wins": 0,
    "draws": 1,
-   "losses": 2,
-   "gf": 14,
-   "ga": 26,
+   "losses": 3,
+   "gf": 18,
+   "ga": 35,
    "rank": 5,
-   "goal_diff": "-12",
-   "goals_for": 14
+   "goal_diff": "-17",
+   "goals_for": 18
   }
  ],
  "3部 Cブロック": [
@@ -603,20 +603,6 @@
    "goals_for": 22
   },
   {
-   "team": "帝京大学",
-   "slug": "teikyo",
-   "points": 0,
-   "games": 0,
-   "wins": 0,
-   "draws": 0,
-   "losses": 0,
-   "gf": 0,
-   "ga": 0,
-   "rank": 4,
-   "goal_diff": "0",
-   "goals_for": 0
-  },
-  {
    "team": "茨城大学",
    "slug": "ibaraki",
    "points": 0,
@@ -626,7 +612,7 @@
    "losses": 3,
    "gf": 17,
    "ga": 43,
-   "rank": 5,
+   "rank": 4,
    "goal_diff": "-26",
    "goals_for": 17
   }
@@ -663,16 +649,16 @@
   {
    "team": "国際基督教大学",
    "slug": "kokusaikirisutokyou",
-   "points": 3,
-   "games": 3,
-   "wins": 1,
+   "points": 6,
+   "games": 4,
+   "wins": 2,
    "draws": 0,
    "losses": 2,
-   "gf": 22,
-   "ga": 36,
+   "gf": 45,
+   "ga": 38,
    "rank": 3,
-   "goal_diff": "-14",
-   "goals_for": 22
+   "goal_diff": "+7",
+   "goals_for": 45
   },
   {
    "team": "埼玉大学",
@@ -692,15 +678,15 @@
    "team": "西武文理大学・文教大学",
    "slug": "seibubunridaigaku-bunkyou",
    "points": 0,
-   "games": 3,
+   "games": 4,
    "wins": 0,
    "draws": 0,
-   "losses": 3,
-   "gf": 9,
-   "ga": 75,
+   "losses": 4,
+   "gf": 11,
+   "ga": 98,
    "rank": 5,
-   "goal_diff": "-66",
-   "goals_for": 9
+   "goal_diff": "-87",
+   "goals_for": 11
   }
  ]
 }

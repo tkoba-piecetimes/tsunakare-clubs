@@ -519,9 +519,9 @@
   "home_slug": "seikei",
   "away_slug": "toyo",
   "venue": "大宮けんぽ第7区画サッカー場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 8,
+  "away_score": 9,
   "note": ""
  },
  {
@@ -732,21 +732,6 @@
   "status": "played",
   "home_score": 6,
   "away_score": 14,
-  "note": ""
- },
- {
-  "id": "2026-09-13-otsuma-vs-kyoritsu-joshi",
-  "date": "2026-09-13",
-  "time": "9:00",
-  "category": "3部 Bブロック",
-  "home": "大妻女子大学",
-  "away": "共立女子大学",
-  "home_slug": "otsuma",
-  "away_slug": "kyoritsu-joshi",
-  "venue": "大井ホッケー競技場サブピッチ",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
   "note": ""
  },
  {
@@ -1380,21 +1365,6 @@
   "note": ""
  },
  {
-  "id": "2026-10-25-teikyo-vs-seijoudaigaku-soukadaigakugoudouchiimu",
-  "date": "2026-10-25",
-  "time": "13:50",
-  "category": "4部 Aブロック",
-  "home": "帝京大学",
-  "away": "成城大学・創価大学合同チーム",
-  "home_slug": "teikyo",
-  "away_slug": "seijoudaigaku-soukadaigakugoudouchiimu",
-  "venue": "大宮けんぽ第1区画B面",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
-  "note": "4部A"
- },
- {
   "id": "2026-10-31-kanagawa-vs-nihonjoshitaiiku",
   "date": "2026-10-31",
   "time": "9:00",
@@ -1569,9 +1539,9 @@
   "home_slug": "nihon-joshi",
   "away_slug": "otsuma",
   "venue": "大宮けんぽ第1区画ラグビー場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 9,
+  "away_score": 4,
   "note": ""
  },
  {
@@ -1644,9 +1614,9 @@
   "home_slug": "kokusaikirisutokyou",
   "away_slug": "seibubunridaigaku-bunkyou",
   "venue": "国際基督教大学",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 23,
+  "away_score": 2,
   "note": "4部B"
  },
  {
