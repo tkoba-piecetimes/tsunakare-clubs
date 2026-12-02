@@ -384,9 +384,9 @@
   "home_slug": "hiroshima-shudo",
   "away_slug": "shimane",
   "venue": "倉敷スポーツ公園",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 9,
+  "away_score": 5,
   "note": ""
  },
  {
