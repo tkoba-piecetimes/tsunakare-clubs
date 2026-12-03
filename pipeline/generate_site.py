@@ -795,7 +795,7 @@ def gakuchika_data_band(kind):
     見た目は就活相談の帯（shukatsu_cta_band）と同じ。kind: home / league / standings / schedule / match。
     クリックは cv_gakuchika_click（position=data_<kind>）。"""
     heading = f"{SPORT_NAME}部の学生の方へ"
-    sub = "メールアドレス・学年・所属の入力で受け取れます。"
+    sub = "入力は1分。送信後、その場でダウンロードできます。"
     label = f"{SPORT_NAME}部のガクチカ、書き方テンプレ＆例文集（無料PDF）を受け取る"
     url = tunakare_url(TUNAKARE_GAKUCHIKA, "gakuchika-data")
     return (f'<section class="shukatsu-cta-band data-cta-band">'
