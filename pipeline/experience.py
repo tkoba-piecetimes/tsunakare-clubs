@@ -12,6 +12,8 @@ from html import escape as e
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 import archive
+import related as related_picks
+import seo_overrides
 
 LEAGUES = []
 ARTICLES = []
@@ -119,11 +121,30 @@ def card(lg,m):
     return f'<a class="match-card" href="{match_url(lg,m)}"><div class="match-meta"><span>{day} · {e(lg["label"])}</span><span class="state">{status(m)}</span></div>{lines}<div class="match-bottom"><span>{e(m.get("category") or "区分未記載")}</span><span>{"詳細 →" if played else e(time(m))}</span></div></a>'
 def cards(lg,rows): return '<div class="match-grid">'+''.join(card(lg,m) for m in rows)+'</div>' if rows else '<p class="empty-message">該当する試合は掲載されていません。</p>'
 
-def related(kind='watch'):
-    preferred = ['lacrosse-spectator-guide','video-analysis'] if kind=='watch' else ['lacrosse-club-budget','lacrosse-club-crowdfunding-guide','lacrosse-club-sponsor-outreach']
-    selected=[a for slug in preferred for a in ARTICLES if a['slug']==slug][:2]
-    links=''.join(f'<a class="related-story" href="/articles/{e(a["slug"])}/"><span>{e(a["category"])}</span><strong>{e(a["title"])}</strong><b aria-hidden="true">↗</b></a>' for a in selected)
-    return f'<section class="context-reading"><div class="eyebrow">AFTER THE SCORE</div><h2>{"この一戦を、もっと楽しむ。" if kind=="watch" else "チームの挑戦を、続けるために。"}</h2>{links}<div class="context-pr"><small>部活の協賛 / PR</small><a href="/#support">遠征費・用具費など、チームの活動を支える協賛について →</a></div></section>'
+READING_HEADINGS = {'home':'この一戦を、もっと楽しむ。','league':'この一戦を、もっと楽しむ。','match':'この一戦を、もっと楽しむ。'}
+
+def related_scope(lg):
+    """リーグのページに出す関連記事の絞り込み条件。別の地区・別の性別のリーグを主題にした記事は出さない。"""
+    region, gender = lg['meta']['region'], lg['meta']['gender']
+    return [(region,[r for r in REGIONS[1:] if r!=region]),(gender,[g for g in ('男子','女子') if g!=gender])]
+
+def related(kind, lg=None, label='', exclude=()):
+    """ページ末尾の関連記事（related.py で選定）。ページにすでにある記事リンクは重複させない。"""
+    picks=related_picks.for_data_page(kind,label,ARTICLES,2 if kind=='home' else 4,news_key=lg['code'] if lg else None,
+                                      scope=related_scope(lg) if lg else (),exclude=exclude)
+    links=''.join(f'<a class="related-story" href="/articles/{e(a["slug"])}/"><span>{e(a["category"])}</span><strong>{e(a["title"])}</strong><b aria-hidden="true">↗</b></a>' for a in picks)
+    return f'<section class="context-reading"><div class="eyebrow">AFTER THE SCORE</div><h2>{READING_HEADINGS.get(kind,"関連する読みもの")}</h2>{links}<div class="context-pr"><small>部活の協賛 / PR</small><a href="/#support">遠征費・用具費など、チームの活動を支える協賛について →</a></div></section>'
+
+def seo_linked(path):
+    """SEO用の導入文（seo_overrides）にすでにある記事リンク。"""
+    ov=seo_overrides.get(path) or {}
+    return related_picks.linked_slugs(''.join(ov.get('intro',[])))
+
+def data_tables(kind, lg, path, body, middle=''):
+    """順位表・日程: 表の直後に学生向けの帯、その後に関連記事。末尾の問い合わせ案内は最後に残す。"""
+    head,sep,contact=body.partition('<p class="contact-cta">')
+    exclude=related_picks.linked_slugs(body)|seo_linked(path)
+    return head+middle+related(kind,lg,'',exclude)+sep+contact
 
 def league_links():
     atlas = json.loads((Path(__file__).resolve().parents[1]/'assets/japan-regions.json').read_text(encoding='utf8'))
@@ -159,7 +180,7 @@ def center(code='',limit=12):
 def home(original,meta):
     support=re.search(r'<section class="support-hub".*?</section>',original,re.S)
     quiz=re.search(r'<section id="challenge".*?</section>',original,re.S)
-    return title('MATCH CENTER / COLLEGE LACROSSE','試合結果')+'<section id="my-teams" class="home-picks" hidden></section>'+f'<section id="results">{center()}{source(meta)}</section>'+f'''<section class="editorial-feature"><div class="editorial-photo"><img src="/assets/hero.jpg" alt="ラクロスのフィールド" width="1440" height="768" loading="lazy"></div><div class="editorial-copy"><div class="eyebrow">FIELD NOTES / 01</div><h2>スコアの向こうに、<br>チームの物語がある。</h2><p>勝った理由も、次の一歩も。<br>観戦、戦術、チーム運営を深く読む。</p><a class="button lime" href="/articles/lacrosse-spectator-guide/">観戦の楽しみ方を読む ↗</a></div></section><section id="leagues" class="section"><div class="section-heading"><div><div class="eyebrow">7 REGIONS / 14 LEAGUES</div><h2>リーグ・順位を探す</h2></div><a href="/leagues/">すべてのリーグ →</a></div>{league_links()}</section>'''+related()+ (support.group(0) if support else '')+(quiz.group(0) if quiz else '')+'<dialog id="club-dialog"><button class="dialog-close" aria-label="閉じる">×</button><div id="dialog-body"></div></dialog>'
+    return title('MATCH CENTER / COLLEGE LACROSSE','試合結果')+'<section id="my-teams" class="home-picks" hidden></section>'+f'<section id="results">{center()}{source(meta)}</section>'+f'''<section class="editorial-feature"><div class="editorial-photo"><img src="/assets/hero.jpg" alt="ラクロスのフィールド" width="1440" height="768" loading="lazy"></div><div class="editorial-copy"><div class="eyebrow">FIELD NOTES / 01</div><h2>スコアの向こうに、<br>チームの物語がある。</h2><p>勝った理由も、次の一歩も。<br>観戦、戦術、チーム運営を深く読む。</p><a class="button lime" href="/articles/lacrosse-spectator-guide/">観戦の楽しみ方を読む ↗</a></div></section><section id="leagues" class="section"><div class="section-heading"><div><div class="eyebrow">7 REGIONS / 14 LEAGUES</div><h2>リーグ・順位を探す</h2></div><a href="/leagues/">すべてのリーグ →</a></div>{league_links()}</section>'''+related('home')+ (support.group(0) if support else '')+(quiz.group(0) if quiz else '')+'<dialog id="club-dialog"><button class="dialog-close" aria-label="閉じる">×</button><div id="dialog-body"></div></dialog>'
 
 def follow(lg,t): return f'<button class="button outline follow" data-save="{lg["code"]}/{e(t["slug"])}" data-team-name="{e(t["team"])}" aria-pressed="false">☆ マイチームに追加</button>'
 def team_stats(lg,t): return next((row for rows in lg['standings'].values() for row in rows if row['slug']==t['slug']),None)
@@ -199,7 +220,7 @@ def team(lg,t):
     body+=team_form(lg,t)+source(lg['meta'])
     body+='<section class="section"><h2>今シーズンの全結果</h2>'+cards(lg,played)+'</section><section class="section"><h2>今後の日程</h2>'+cards(lg,future)+'</section>'
     if pending: body+='<details class="pending-details"><summary>結果未掲載の試合 '+str(len(pending))+'件</summary><p>延期・中止の可能性があります。公式発表をご確認ください。</p>'+cards(lg,pending)+'</details>'
-    return body+archive.team_history(lg,t['team'])+related('team')+contact_cta('/','team')+contact_feature_cta('/')+shukatsu_cta_band('shukatsu_cta_band_team')
+    return body+archive.team_history(lg,t['team'])+related('team',lg,t['team'],related_picks.linked_slugs(body))+contact_cta('/','team')+contact_feature_cta('/')+shukatsu_cta_band('shukatsu_cta_band_team')
 
 def match(lg,m):
     known={t['slug']:t for t in lg['teams'].values()}
@@ -221,7 +242,7 @@ def match(lg,m):
     direct.sort(key=lambda v:(v[0],v[1].get('date') or ''),reverse=True)
     body+='</div></section><section class="section"><div class="section-heading"><h2>これまでの直接対決</h2><a href="'+e(archive.link(lg['code'],year='all',team=m['home'],opponent=m['away'],view='h2h'))+'">全年度を見る →</a></div>'
     body+=''.join(f'<div class="h2h-row"><span>{e(x.get("date") or str(y)+"年")}</span><span>{e(x["home"])}</span><strong>{x["home_score"]} – {x["away_score"]}</strong><span>{e(x["away"])}</span></div>' for y,x in direct[:3]) or '<p>収録データに直接対決はありません。</p>'
-    return body+'</section><div class="toolbox"><a class="button outline" href="/videos/">公式の映像・配信を探す ↗</a></div>'+related()+contact_cta('/','match')
+    return body+'</section><div class="toolbox"><a class="button outline" href="/videos/">公式の映像・配信を探す ↗</a></div>'+related('match',lg,[m['home'],m['away']],related_picks.linked_slugs(body))+contact_cta('/','match')
 
 def myteams():
     teams=''.join(f'<div class="team-tile" data-team-tile="{e(t["team"])}">{mark(t["team"])}<a href="{team_url(lg,t)}">{e(t["team"])}<small>{e(lg["label"])}</small></a>{follow(lg,t)}</div>' for lg in LEAGUES for t in lg['teams'].values() if t['team'] not in ['未定'] and '勝者' not in t['team'])
@@ -253,8 +274,9 @@ def enhance(path, body, meta):
     lg=next((x for x in LEAGUES if x['code']==p[0]),None)
     if lg:
         if len(p)==1:
-            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+related()
-        if len(p)==2 and p[1]=='standings': return body+matrices(lg)
+            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+related('league',lg)
+        if len(p)==2 and p[1]=='standings': return data_tables('standings',lg,path,body,matrices(lg))
+        if len(p)==2 and p[1]=='schedule': return data_tables('schedule',lg,path,body)
         if len(p)>2 and p[1]=='clubs':
             t=next((t for t in lg['teams'].values() if t['slug']==p[2]),None)
             if t:return team(lg,t)

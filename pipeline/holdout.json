@@ -1,0 +1,28 @@
+{
+  "until": "2026-12-14",
+  "note": "リライト対照比較（処置・対照）の対象ページ。until より前の間、関連リンクのリンク先に選ばない",
+  "paths": [
+    "/kanto-m/",
+    "/kanto-w/",
+    "/kanto-m/standings/",
+    "/kansai-w/schedule/",
+    "/articles/lacrosse-rules-guide/",
+    "/articles/lacrosse-national-championship-winners-history/",
+    "/kansai-m/standings/",
+    "/videos/",
+    "/kansai-m/",
+    "/tokai-w/schedule/",
+    "/kanto-w/teams/",
+    "/kansai-m/schedule/",
+    "/",
+    "/kanto-w/standings/",
+    "/kyushu-w/schedule/",
+    "/tokai-m/",
+    "/articles/lacrosse-league-system-guide/",
+    "/articles/lacrosse-national-championship-guide/",
+    "/kanto-m/schedule/",
+    "/kansai-w/standings/",
+    "/hokkaido-w/schedule/",
+    "/glossary/"
+  ]
+}

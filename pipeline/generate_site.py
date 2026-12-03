@@ -20,6 +20,8 @@ from pathlib import Path
 import clubhouse
 import archive
 import experience
+import postprocess
+import related
 import seo_overrides
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +51,30 @@ SHUKATSU_REGISTER_URL = "https://shukatsu.tunakare.jp/register?utm_source=lacros
 # ---- お問い合わせ（中立リレーAPI経由・運営元秘匿。メディアSNS統合要件定義_2026-08 §3-1）
 CONTACT_MEDIA_KEY = "lacrosse"
 CONTACT_RELAY_URL = "https://mania-contact.vercel.app/api/contact"
+
+# ---- 関連記事（pipeline/related.py）のサイト固有設定
+# 結果まとめ（日付つき速報記事）: review-<リーグ>-YYYYMMDD。シーズン記録（season-*）は一般の記事として扱うが、データページの自動選定からは外す。
+RELATED_NEWS_RE = r"^review-(?P<key>[a-z]+-[mw])-(?P<ymd>\d{8})$"
+# データページ種別ごとの定番ガイド。(slug, "MM-DD", "MM-DD") は期間内だけ先頭に出す季節もの。
+# 存在しないslug・比較中ページ（pipeline/holdout.json）・別地区/別性別のガイドは自動で無視される。
+RELATED_PINS = {
+    "home": ["lacrosse-spectator-guide", "video-analysis"],
+    "league": [("lacrosse-national-championship-2026-schedule-guide", "11-15", "12-21"),
+               "lacrosse-league-system-guide", "lacrosse-region-league-guide", "lacrosse-spectator-guide"],
+    "standings": ["lacrosse-league-system-guide", "lacrosse-win-rate-ranking-2021-2025",
+                  "lacrosse-men-university-strong-teams-2026", "lacrosse-women-university-strong-teams-2026",
+                  "lacrosse-region-league-guide", "lacrosse-final-appearance-ranking-2021-2025"],
+    "schedule": [("lacrosse-national-championship-2026-schedule-guide", "11-15", "12-21"),
+                 "lacrosse-schedule-results-guide", "lacrosse-university-annual-schedule", "lacrosse-spectator-guide"],
+    "match": ["lacrosse-spectator-guide", "lacrosse-rules-guide", "lacrosse-rule-kaisei-latest-guide", "video-analysis"],
+    "team": ["lacrosse-club-gakuchika-guide", "lacrosse-university-strength-guide",
+             "lacrosse-university-club-choice", "lacrosse-club-selection-guide"],
+}
+# 順位表の自動選定は「順位」だけの語（「優先順位」など）を拾わないよう、順位表・勝点・入替戦・ランキングの語にする。
+RELATED_KIND_TERMS = {**related.KIND_TERMS,
+                      "standings": ["順位表", "勝ち点", "勝点", "入れ替え", "入替", "昇格", "降格", "リーグの仕組み", "ランキング"]}
+related.configure(news_re=RELATED_NEWS_RE, holdout_file=Path(__file__).resolve().parent / "holdout.json",
+                  pins=RELATED_PINS, kind_terms=RELATED_KIND_TERMS, skip_categories=("シーズン記録",))
 
 
 def tunakare_url(base, campaign):
@@ -1289,8 +1315,8 @@ def build_articles(articles, meta):
     rel = "../../"
     glossary_terms = load_glossary_terms()
     for a in articles:
-        others = [x for x in articles if x["slug"] != a["slug"]][:3]
-        related = "".join(
+        others = related.pick(a, articles, n=6)
+        related_html = "".join(
             f'<li><a href="../{x["slug"]}/index.html">{escape(x["title"])}</a></li>'
             for x in others)
         body = (f'<p class="breadcrumb"><a href="{rel}index.html">トップ</a> › '
@@ -1308,11 +1334,14 @@ def build_articles(articles, meta):
             body += TERM_TIP_SCRIPT
         body += article_cta_band(a.get("cta", "none"))
         body += shukatsu_cta_band()
-        body += f'<section><h2>あわせて読む</h2><ul>{related}</ul></section>'
+        body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
+        jsonld = postprocess.article_jsonld(
+            a, site_name="ラクロスマニア", site_url=SITE_BASE, canonical=f'{SITE_BASE}articles/{a["slug"]}/',
+            image=f"{SITE_BASE}assets/ogp.png" if (ASSETS / "ogp.png").exists() else None)
         write_page(f"articles/{a['slug']}",
                    page(rel, f'{a["title"]} | ラクロスマニア', body, meta,
                         path=f'articles/{a["slug"]}/', desc=a["description"], og_type="article",
-                        sticky=sticky_bar()))
+                        extra_head=jsonld + "\n", sticky=sticky_bar()))
 
 
 def build_videos(meta):
@@ -2009,6 +2038,9 @@ def main():
     build_dashboard(leagues, articles, global_meta)
     n_redirects = write_redirects(leagues)
     write_sitemap_and_robots()
+    postprocess.run(SITE, site_base=SITE_BASE)
+    if articles:
+        print(related.report(articles))
 
     print(f"OK: {len(_sitemap_paths)} pages + {n_redirects} redirects "
           f"({len(leagues)} leagues) in {SITE}")
