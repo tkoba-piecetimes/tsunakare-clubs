@@ -652,17 +652,17 @@ def sponsor_block():
     """Audience-specific support cards; links retain campaign and conversion tracking."""
     sponsor = tunakare_link(
         "https://tunakare.jp/sponsorship/search?activity=%E3%83%A9%E3%82%AF%E3%83%AD%E3%82%B9",
-        "sponsor", "cv_sponsor_click", "協賛募集を見る", cls="sc-action sc-primary", pr=False)
+        "sponsor", "cv_sponsor_click", "協賛募集を見る", cls="sc-action sc-primary", pr=False, position="sponsor_block_sponsor")
     guide = tunakare_link(TUNAKARE_BIZ_GUIDE, "biz-guide", "cv_guide_click",
-                          "体育会学生の採用ガイド", cls="sc-secondary", pr=False)
+                          "体育会学生の採用ガイド", cls="sc-secondary", pr=False, position="sponsor_block_guide")
     listing = tunakare_link(TUNAKARE_LISTING_LP, "listing", "cv_listing_click",
-                            "協賛募集を掲載する", cls="sc-action", pr=False)
+                            "協賛募集を掲載する", cls="sc-action", pr=False, position="sponsor_block_listing")
     interview = tunakare_link(TUNAKARE_MEDIA_CONTACT, "media-pr", "cv_media_pr_click",
-                              "取材を依頼する", cls="sc-secondary", pr=False)
+                              "取材を依頼する", cls="sc-secondary", pr=False, position="sponsor_block_media")
     gakuchika = tunakare_link(TUNAKARE_GAKUCHIKA, "gakuchika-template", "cv_gakuchika_click",
-                              "ガクチカの書き方を見る", cls="sc-resource-link", pr=False)
+                              "ガクチカの書き方を見る", cls="sc-resource-link", pr=False, position="sponsor_block_gakuchika")
     career = tunakare_link(TUNAKARE_SHUKATSU, "shukatsu", "cv_shukatsu_click",
-                           "部活と両立できる就活相談", cls="sc-resource-link", pr=False)
+                           "部活と両立できる就活相談", cls="sc-resource-link", pr=False, position="sponsor_block_shukatsu")
     return f'''<section class="support-cards" aria-labelledby="support-cards-title">
       <div class="sc-heading">
         <div><h2 id="support-cards-title"><span>ラクロス部の挑戦を、</span><wbr><span>支える。</span></h2>
@@ -730,24 +730,29 @@ CTA_BANDS = {
 }
 
 
+# cta: の値から計測の position（cta_band_<種類>）に使う種類名への対応。値が違うものだけ書く。
+_CTA_BAND_KINDS = {"shukatsu": "gakuchika"}
+
+
 def article_cta_band(cta_key):
     """記事frontmatterのcta値に応じたCTA帯（D3、2026-09-09改訂）。
 
     cta: sponsor の記事（自動生成の部活記事）は読者の大半が学生・保護者・OBのため、
     sponsor帯の直後に「取材してほしい部活を募集中」の副帯（outlineスタイル）を必ず追加する
     （就活相談の副帯は廃止）。cta: shukatsu はガクチカ資料DLの主帯になる。
+    計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
     cfg = CTA_BANDS.get(cta_key)
     if not cfg:
         return ""
     link = tunakare_link(cfg["url"], cfg["campaign"], cfg["event"], cfg["label"],
-                          cls="cta", position="cta_band")
+                          cls="cta", position=f"cta_band_{_CTA_BAND_KINDS.get(cta_key, cta_key)}")
     band = (f'<section class="article-cta"><h2>{escape(cfg["title"])}</h2>'
             f'<p>{escape(cfg["text"])}</p><p>{link}</p></section>')
     if cta_key == "sponsor":
         s_cfg = CTA_BANDS["media-pr"]
         s_link = tunakare_link(s_cfg["url"], s_cfg["campaign"], s_cfg["event"], s_cfg["label"],
-                                cls="cta cta-outline", position="cta_band")
+                                cls="cta cta-outline", position="cta_band_media")
         band += (f'<section class="article-cta cta-band-sub"><h2>{escape(s_cfg["title"])}</h2>'
                  f'<p>{escape(s_cfg["text"])}</p><p>{s_link}</p></section>')
     return band
@@ -819,7 +824,7 @@ def build_support_section():
     cards_html = "".join(
         f'<div class="digest-card"><h3>{escape(title)}</h3>'
         f'<p class="note">{escape(desc)}</p>'
-        f'<p>{tunakare_link(url, campaign, event, label, cls="cta", position="support")}</p></div>'
+        f'<p>{tunakare_link(url, campaign, event, label, cls="cta", position=f"support_{event[3:-6]}")}</p></div>'
         for title, desc, url, campaign, event, label in cards)
     return f'<section class="support"><h2>部活を応援する・強くする</h2><div class="digest">{cards_html}</div></section>'
 
