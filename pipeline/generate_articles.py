@@ -14,9 +14,12 @@ pipeline/generate_articles.py を移植・ラクロスのデータ構造に適�
      混在することがあるため、結果テーブルにはカテゴリ列を出し、順位表は
      クラスタに登場したカテゴリ（ブロック）分だけ掲載する（登場しないブロックの
      順位表は出さない＝無関係な情報を混ぜない）。
-     クラスタの試合数がMIN_CLUSTER_MATCHES未満（薄い週末）はスキップする
-     （品質ゲート）。まだ日程が残っているリーグでは直近1クラスタは今後の
-     試合追加でまだ変わりうるため候補から除外する。
+     クラスタの試合数がMIN_CLUSTER_MATCHES未満はスキップする（品質ゲート）。
+     試合数がTHIN_CLUSTER_MATCHES未満のクラスタは、最終日がTHIN_CLUSTER_MAX_AGE_DAYS日以内の
+     ものに限る（過去分をさかのぼって一度に出さない）。クラスタの最終日から
+     PENDING_WINDOW_DAYS日以内（初日から）に、予定・日付未定・結果待ちの試合が残っている
+     クラスタは、まだ試合が加わりうるため候補から除外する（残っていなければ、
+     日程が先に残っていても出す）。
      開催日が未確定（date=null）の試合はクラスタ化の対象外（エラーにはしない）。
 
   2. チームシーズン記録（season-<league>-<team_slug>-<year>）
@@ -38,7 +41,7 @@ pipeline/generate_articles.py を移植・ラクロスのデータ構造に適�
 仕組みをそのまま使う）。
 """
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +51,10 @@ CONTENT_DIR = ROOT / "content" / "articles"
 MAX_ARTICLES_PER_RUN = 2
 
 WEEKEND_GAP_DAYS = 2        # クラスタ区切りの日付ギャップ閾値（日）
-MIN_CLUSTER_MATCHES = 3     # 結果まとめを生成する最低試合数（薄い週末はスキップ）
+MIN_CLUSTER_MATCHES = 2     # 結果まとめを生成する最低試合数（薄い週末はスキップ）
+THIN_CLUSTER_MATCHES = 3    # これ未満のクラスタは、最終日が THIN_CLUSTER_MAX_AGE_DAYS 日以内のものに限る
+THIN_CLUSTER_MAX_AGE_DAYS = 21
+PENDING_WINDOW_DAYS = 2     # クラスタ最終日からこの日数以内に未完了の試合があれば出さない
 MIN_TEAM_GAMES = 4          # チームシーズン記録を生成する最低試合数（規定未満はスキップ）
 
 WEEKDAYS_JP = ["月", "火", "水", "木", "金", "土", "日"]
@@ -211,20 +217,36 @@ def build_review_candidate(league: dict, cluster: list[dict]) -> dict:
     }
 
 
-def review_candidates(league: dict) -> list[dict]:
+def has_pending_near(matches: list[dict], first_day: date, last_day: date) -> bool:
+    """クラスタの期間（初日〜最終日＋PENDING_WINDOW_DAYS日）に、結果の入っていない試合（予定・結果待ち）や
+    日付未定の試合があるか。それより前に日付のある未完了の試合（中止・結果未登録）は、
+    このクラスタとは別の話なので数えない。"""
+    for m in matches:
+        if m["status"] == "played" and m.get("home_score") is not None:
+            continue
+        if not m["date"]:
+            return True
+        if first_day <= date.fromisoformat(m["date"]) <= last_day + timedelta(days=PENDING_WINDOW_DAYS):
+            return True
+    return False
+
+
+def review_candidates(league: dict, today: date | None = None) -> list[dict]:
+    today = today or date.today()
     matches = league["matches"]
-    scheduled_remaining = any(m["status"] == "scheduled" for m in matches)
     clusters, undated_count = cluster_by_weekend(matches)
     if undated_count:
         print(f'  [info] {league["code"]}: 開催日未確定の試合{undated_count}件は'
               f'クラスタ化の対象外としてスキップ（エラーにはしない）')
-    if scheduled_remaining and clusters:
-        # 直近のクラスタは今後の試合追加でまだ変わる可能性があるため除外する
-        # （シーズン終了済みのリーグは対象外にしない）。
-        clusters = clusters[:-1]
     out = []
     for c in clusters:
+        first_day = date.fromisoformat(min(m["date"] for m in c))
+        last_day = date.fromisoformat(max(m["date"] for m in c))
+        if has_pending_near(matches, first_day, last_day):
+            continue
         if len(c) < MIN_CLUSTER_MATCHES:
+            continue
+        if len(c) < THIN_CLUSTER_MATCHES and (today - last_day).days > THIN_CLUSTER_MAX_AGE_DAYS:
             continue
         out.append(build_review_candidate(league, c))
     return out
