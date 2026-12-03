@@ -23,6 +23,7 @@ import experience
 import postprocess
 import related
 import seo_overrides
+import standings_nav
 import tournament
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +49,10 @@ TUNAKARE_CAREER = "https://career.tunakare.jp/"
 TUNAKARE_BIZ_GUIDE = "https://career.tunakare.jp/biz/guide"
 TUNAKARE_GAKUCHIKA = "https://shukatsu.tunakare.jp/download/gakuchika-template"
 SHUKATSU_REGISTER_URL = "https://shukatsu.tunakare.jp/register?utm_source=lacrossemania&utm_medium=cta&utm_campaign=shukatsu_band"  # 就活相談の登録ページ
+# 順位表ページの「目的別の入口」（2026-12-04）。リンク先・文言は既存の就活相談の帯・記事の協賛の帯と同じで、utm_campaign だけ変える
+SHUKATSU_ENTRY_URL = SHUKATSU_REGISTER_URL.replace("utm_campaign=shukatsu_band", "utm_campaign=standings_entry")
+SHUKATSU_BAND_SUB = "体育会の学生のための就活相談です。無料で、メールアドレス・学年・所属の入力だけで始められます。"
+SHUKATSU_BAND_LABEL = "無料で就活相談を始める"
 
 # ---- お問い合わせ（中立リレーAPI経由・運営元秘匿。メディアSNS統合要件定義_2026-08 §3-1）
 CONTACT_MEDIA_KEY = "lacrosse"
@@ -552,6 +557,8 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
               f"gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>")
     nav = "".join(f'<a href="{rel}{href}">{label}</a>' for href, label in NAV_ITEMS)
     body_cls = ' class="has-sticky-cta"' if sticky else ""
+    # サイト内リンクのクリック計測（nav_click）。比較中のページ（holdout）は期限まで HTML を変えないので入れない（期限後は自動で入る）
+    nav_click = "" if standings_nav.in_holdout(path, related.holdout()) else "\n" + standings_nav.NAV_CLICK_SCRIPT
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -597,7 +604,7 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
 </footer>
 {experience.mobile_nav()}
 {sticky}
-{CTA_VIEW_SCRIPT}
+{CTA_VIEW_SCRIPT}{nav_click}
 </body>
 </html>"""
 
@@ -780,13 +787,13 @@ def shukatsu_cta_band(position="shukatsu_cta_band"):
     2026-11-15決定: 記事末尾とチームページ末尾の帯は就活相談の登録
     """
     heading = "部活を続けながら、就活も進めたい方へ"
-    sub = "体育会の学生のための就活相談です。無料で、メールアドレス・学年・所属の入力だけで始められます。"
+    sub = SHUKATSU_BAND_SUB
     return (f'<section class="shukatsu-cta-band">'
             '<span class="pr-badge pr-badge-light">PR</span>'
             f'<p class="shukatsu-cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
             f'<a class="cta" href="{escape(SHUKATSU_REGISTER_URL)}" rel="noopener" '
             f'data-cta="cv_shukatsu_click" data-position="{position}" '
-            + experience.gtag_onclick("cv_shukatsu_click", position) + '>無料で就活相談を始める →</a></section>')
+            + experience.gtag_onclick("cv_shukatsu_click", position) + f'>{SHUKATSU_BAND_LABEL} →</a></section>')
 
 
 def sticky_bar():
@@ -1062,6 +1069,7 @@ TOURNAMENTS = [
      "title": "ラクロス全日本大学選手権2026 組み合わせ・日程・結果（男子・女子）"},
 ]
 _tournaments = []   # 読み込めた大会（main() で設定）。要素: {"conf":..., "data":...}
+_standings_leagues = []   # 順位表ページを持つリーグ（main() で設定）。ほかのリーグの順位表の一覧に使う
 _team_pages = {}    # (チーム名（正規化）, 男子|女子) → チームページの相対パス（<リーグ>/clubs/<slug>/index.html）
 
 
@@ -1087,14 +1095,70 @@ def load_tournaments(leagues):
     experience.tournament_links = [(f'/{t["conf"]["id"]}/', t["conf"]["nav"]) for t in _tournaments]
 
 
-def tournament_note(path, R="/"):
+TOURNAMENT_LISTED_DAYS = 14   # 順位表ページの案内は、大会の最終日からこの日数を過ぎたら出さない
+
+
+def _tournament_listed(t, today):
+    """大会の最終日から TOURNAMENT_LISTED_DAYS 日以内か（最終日が分からなければ出す）。"""
+    final = tournament._final(t["data"])
+    if not final or not final.get("date"):
+        return True
+    return (date.fromisoformat(today) - date.fromisoformat(final["date"])).days <= TOURNAMENT_LISTED_DAYS
+
+
+def tournament_note(path, R="/", *, page=None, today=None, position=None):
     """リーグ一覧・リーグトップから全国大会ページへの案内。比較中のページ（related.holdout() の対象）には出さない。
-    path: 'leagues' / 'kanto-m' など（先頭・末尾の / なし）。"""
-    if not _tournaments or f"/{path}/" in related.holdout():
+    path: 'leagues' / 'kanto-m' など（先頭・末尾の / なし）。
+    page を渡すと順位表ページ用（例 "/kanto-m/standings/"）: そのページが比較中かを見て、大会の最終日から14日たった大会は出さない
+    （today は 'YYYY-MM-DD'）。position を渡すとリンクに data-position を付ける。"""
+    if page:
+        if standings_nav.in_holdout(page, related.holdout()):
+            return ""
+    elif f"/{path}/" in related.holdout():
         return ""
-    links = "、".join(f'<a href="{R}{t["conf"]["id"]}/">{escape(t["conf"]["label"])}の組み合わせ・日程・結果</a>'
-                      for t in _tournaments)
+    items = [t for t in _tournaments if not page or _tournament_listed(t, today or date.today().isoformat())]
+    if not items:
+        return ""
+    pos = f' data-position="{position}"' if position else ""
+    links = "、".join(f'<a href="{R}{t["conf"]["id"]}/"{pos}>{escape(t["conf"]["label"])}の組み合わせ・日程・結果</a>'
+                      for t in items)
     return f'<p class="source-note tournament-note">全国大会の最新情報は{links}で確認できます。</p>'
+
+
+def standings_extras(lg, today):
+    """順位表ページの回遊ブロック C（直近の結果と次の試合）・D（ほかのリーグの順位表）・G（目的別の入口）。
+    共通部品 standings_nav にこのサイトのデータを正規化して渡す。入替戦・プレーオフ・全国など、順位表のブロックに入らない
+    試合（category が順位表のブロック名と違う、または片方が別ブロックのチーム）は渡さない。"""
+    code = lg["code"]
+    standings = {b: es for b, es in lg["standings"].items() if es}
+    teams, ms = [], []
+    for block, entries in standings.items():
+        slugs = {e["slug"] for e in entries}
+        teams += [{"slug": e["slug"], "name": e["team"], "url": f'/{code}/clubs/{e["slug"]}/'} for e in entries]
+        for m in lg["matches"]:
+            if m.get("category") != block or m["home_slug"] not in slugs or m["away_slug"] not in slugs:
+                continue
+            played = m["status"] == "played" and m.get("home_score") is not None and m.get("away_score") is not None
+            ms.append({"date": m.get("date") or None, "home": m["home_slug"], "away": m["away_slug"],
+                       "home_score": m.get("home_score"), "away_score": m.get("away_score"),
+                       "status": "played" if played else "scheduled" if m["status"] != "played" else "void",
+                       "url": f'/{code}/matches/{m["id"]}/', "label": None,
+                       "tag": block if len(standings) > 1 else None})   # 複数ブロックのリーグだけ、行に部・ブロック名を添える（日程ページと同じ）
+    recent = standings_nav.recent_html(teams, ms, today, f"/{code}/schedule/")
+    others = [{"label": f'{o["label"]}リーグ', "url": f'/{o["code"]}/standings/',
+               "family": o["meta"]["region"], "self": o["code"] == code}   # 同じ地区（男女の別リーグ）を先頭に
+              for o in _standings_leagues]
+    switch = standings_nav.league_switch_html(others)
+    shukatsu = (f'<p>{escape(SHUKATSU_BAND_SUB)}</p><p>'
+                f'<a class="cta" href="{escape(SHUKATSU_ENTRY_URL)}" rel="noopener" '
+                f'data-cta="cv_shukatsu_click" data-position="{standings_nav.POS_ENTRY_SHUKATSU}" '
+                + experience.gtag_onclick("cv_shukatsu_click", standings_nav.POS_ENTRY_SHUKATSU)
+                + f'><span class="pr-badge">PR</span>{SHUKATSU_BAND_LABEL} →</a></p>')
+    cfg = CTA_BANDS["sponsor"]   # 記事の協賛の帯と同じ文言・リンク先（utm_campaign だけ standings_entry）
+    sponsor = '<p>' + tunakare_link(cfg["url"], "standings_entry", cfg["event"], cfg["label"], cls="cta",
+                                    position=standings_nav.POS_ENTRY_SPONSOR) + '</p>'
+    entry = standings_nav.entry_html(teams, shukatsu, sponsor)
+    return recent, switch, entry
 
 
 def after_html(after, now, team_link):
@@ -2048,6 +2112,9 @@ table.detail td { white-space:normal; }
 .placeholder .todo { color:var(--sub); background:var(--surface);
   border:1px dashed var(--line); border-radius:12px; padding:.8rem; font-size:.85rem; }
 .sponsor p { margin:.7em 0; }
+.standings-entry-row { margin:.8rem 0; }
+.standings-entry-row p { margin:.3rem 0; }
+.standings-recent ul { margin:.3rem 0 .8rem; padding-left:1.2rem; }
 .article-cta { background:var(--surface); border:1px solid var(--line);
   border-left:4px solid var(--navy-2); border-radius:12px; padding:1.1rem 1.3rem; margin-top:1.6rem;
   box-shadow:0 1px 3px rgba(7,26,51,.06); }
@@ -2193,6 +2260,8 @@ def main():
     clubhouse.export_data(SITE, leagues)
     load_tournaments(leagues)
     experience.tournament_note = tournament_note
+    experience.standings_extras = standings_extras
+    _standings_leagues[:] = list(leagues)
     build_portal(leagues, articles, global_meta)
     for route, name in [('leagues', 'リーグ・順位表'), ('my-teams', 'マイチーム')]:
         write_page(route, page('../', name + ' | ラクロスマニア', '', global_meta, path=route+'/'))

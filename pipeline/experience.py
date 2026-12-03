@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 import archive
 import related as related_picks
 import seo_overrides
+import standings_nav
 
 LEAGUES = []
 ARTICLES = []
@@ -21,6 +22,7 @@ IDENTITIES = {}
 TODAY = ''
 shukatsu_cta_band = None  # generate_site が configure 時に差し込む（記事と同じ就活相談の帯）
 gakuchika_data_band = None  # 同上（データページ用のガクチカ資料の帯。引数は kind）
+standings_extras = None  # 同上。順位表ページの回遊ブロック C・D・G を返す関数 (lg, today) -> (recent, switch, entry)
 REGIONS = ['全国', '関東', '関西', '東海', '北海道', '東北', '中四国', '九州']
 ALIASES = {
  '早稲田大学':['早大','わせだ','waseda'], '慶應義塾大学':['慶応','慶應','慶大','けいおう','keio'],
@@ -279,23 +281,36 @@ def myteams():
     teams=''.join(f'<div class="team-tile" data-team-tile="{e(t["team"])}">{mark(t["team"])}<a href="{team_url(lg,t)}">{e(t["team"])}<small>{e(lg["label"])}</small></a>{follow(lg,t)}</div>' for lg in LEAGUES for t in lg['teams'].values() if t['team'] not in ['未定'] and '勝者' not in t['team'])
     return title('YOUR TEAM. YOUR STORY.','マイチーム','同じ大学の男子・女子を、それぞれ保存できます。')+'<section id="my-team-results" aria-live="polite"><p>保存したチームの結果と次の試合をここに表示します。</p></section><section class="section"><div class="section-heading"><h2>応援するチームを探す</h2></div><label class="searchbox"><input type="search" id="catalog-search" aria-label="大学名で絞り込む" placeholder="大学名・略称で検索"></label><p id="catalog-count" role="status"></p><div class="team-catalog">'+teams+'</div><p class="source-note">保存情報はこのブラウザに保存します。ログインは不要です。</p></section>'
 
-def matrices(lg):
+def matrices(lg, tracked=False):
+    """ブロック別の星取表（既存）。tracked=True のときだけ、リンクに data-position を付ける（見た目・中身は同じ）。比較中ページでは False。"""
+    pos=f' data-position="{standings_nav.POS_HOSHITORI}"' if tracked else ''
     out='<section class="section"><h2>ブロック別の星取表</h2><p class="source-note">行の大学から見た結果：○ 勝ち / ● 負け / △ 引き分け。横にスクロールして全チームを確認できます。</p>'
     for block,rows in lg['standings'].items():
         table='<div class="tbl"><table class="matrix-table"><thead><tr><th scope="col">大学 / 対戦相手</th>'+''.join(f'<th scope="col">{e(t["team"])}</th>' for t in rows)+'</tr></thead><tbody>'
         for t in rows:
-            table+=f'<tr><th scope="row"><a href="{team_url(lg,t)}">{e(t["team"])}</a></th>'
+            table+=f'<tr><th scope="row"><a href="{team_url(lg,t)}"{pos}>{e(t["team"])}</a></th>'
             for o in rows:
                 ms=[m for m in lg['matches'] if m.get('category')==block and {m['home_slug'],m['away_slug']}=={t['slug'],o['slug']}]
                 values=[]
                 for m in ms:
                     a,b=(m['home_score'],m['away_score']) if m['home_slug']==t['slug'] else (m['away_score'],m['home_score'])
                     label=('○' if a>b else '●' if a<b else '△')+f' {a}–{b}' if m['status']=='played' else status(m)
-                    values.append(f'<a href="{match_url(lg,m)}">{label}</a>')
+                    values.append(f'<a href="{match_url(lg,m)}"{pos}>{label}</a>')
                 table+='<td>'+('—' if t['slug']==o['slug'] else '<br>'.join(values) or '未掲載')+'</td>'
             table+='</tr>'
         out+=f'<details class="matrix-block"><summary>{e(block)}</summary>{table}</tbody></table></div></details>'
     return out+'</section>'
+
+def back_to_standings(lg, body, kind, path):
+    """試合ページ・チームページの本文に、そのリーグの順位表ページへのリンクが1本も無いときだけ「順位表を見る →」を
+    パンくずの直後に足す（F 戻り道）。比較中のページには足さない。"""
+    code=lg['code']
+    if standings_nav.in_holdout(path,related_picks.holdout()) or re.search(rf'href="/{re.escape(code)}/standings/(?:index\.html)?"',body):
+        return body
+    pos='match_to_standings' if kind=='match' else 'team_to_standings'
+    i=body.find('</p>')
+    link=f'<p class="more"><a href="/{code}/standings/" data-position="{pos}">順位表を見る →</a></p>'
+    return body[:i+4]+link+body[i+4:] if i>=0 else link+body
 
 def enhance(path, body, meta):
     p=path.strip('/').split('/') if path.strip('/') else []
@@ -306,14 +321,23 @@ def enhance(path, body, meta):
     if lg:
         if len(p)==1:
             return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+tournament_hook(lg['code'])+data_band('league')+related('league',lg)
-        if len(p)==2 and p[1]=='standings': return data_tables('standings',lg,path,body,matrices(lg))
+        if len(p)==2 and p[1]=='standings':
+            # 回遊ブロック（B 大会への案内・C 直近の結果と次の試合・D ほかのリーグ・G 目的別の入口）は、比較中のページ（holdout）では出さない
+            on=not standings_nav.in_holdout(path,related_picks.holdout())
+            middle=matrices(lg,on)
+            if on:
+                note=tournament_note(lg['code'],page=f'/{lg["code"]}/standings/',today=TODAY,position=standings_nav.POS_TOURNAMENT) if tournament_note else ''
+                i=body.find('<h3>')
+                if note and i>=0: body=body[:i]+note+body[i:]
+                if standings_extras: middle+=''.join(standings_extras(lg,TODAY))
+            return data_tables('standings',lg,path,body,middle)
         if len(p)==2 and p[1]=='schedule': return data_tables('schedule',lg,path,body)
         if len(p)>2 and p[1]=='clubs':
             t=next((t for t in lg['teams'].values() if t['slug']==p[2]),None)
-            if t:return team(lg,t)
+            if t:return back_to_standings(lg,team(lg,t),'team',path)
         if len(p)>2 and p[1]=='matches':
             m=next((m for m in lg['matches'] if m['id']==p[2]),None)
-            if m:return match(lg,m)
+            if m:return back_to_standings(lg,match(lg,m),'match',path)
     if p==['articles']:
         body=body.replace('<div class="digest">','<label class="searchbox article-search"><input id="article-search" type="search" placeholder="読みものを検索" aria-label="読みものを検索"></label><p id="article-count" role="status"></p><div class="digest">',1)
         body=body.replace('<h1>読みもの</h1>',title('THE JOURNAL / FIELD NOTES','読みもの'))
