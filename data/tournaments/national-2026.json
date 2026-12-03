@@ -1,0 +1,441 @@
+{
+ "id": "national-2026",
+ "name": "ラクロス全日本大学選手権大会",
+ "nickname": "全日本大学選手権",
+ "full_name": "日清食品 presents 第17回ラクロス全日本大学選手権大会",
+ "edition": "第17回",
+ "year": 2026,
+ "sport": "Lacrosse",
+ "organizer": "公益社団法人日本ラクロス協会",
+ "entrant_unit": "チーム",
+ "start_word": "開始",
+ "as_of": "2026-12-04T02:47:11+09:00",
+ "sources": [
+  {
+   "label": "日本ラクロス協会 日清食品 presents 第17回ラクロス全日本大学選手権大会（試合日程・結果）",
+   "url": "https://www.lacrosse.gr.jp/national/62684/"
+  },
+  {
+   "label": "日本ラクロス協会 日清食品 presents 第36回ラクロス全日本選手権大会 A1",
+   "url": "https://www.lacrosse.gr.jp/national/63502/"
+  },
+  {
+   "label": "日本ラクロス協会 2026年度 全日本大学選手権大会ほか 大会概要",
+   "url": "https://www.lacrosse.gr.jp/news/60970/"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "round1",
+   "name": "1回戦",
+   "note": "全国4会場で、7地区のリーグ戦優勝校と、前年度優勝校の地区の準優勝校（ワイルドカード）が対戦する1試合制のトーナメント。",
+   "groups": [],
+   "knockout": [
+    {
+     "no": 1,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "10:00",
+     "venue": "広島広域公園 第二球技場",
+     "home": "広島大学",
+     "home_label": "中四国学生1位",
+     "away": "関西学院大学",
+     "away_label": "関西学生1位",
+     "home_score": 9,
+     "away_score": 21,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 2,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "13:00",
+     "venue": "広島広域公園 第二球技場",
+     "home": "岡山大学",
+     "home_label": "中四国学生1位",
+     "away": "関西学院大学",
+     "away_label": "関西学生1位",
+     "home_score": 3,
+     "away_score": 7,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 3,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "11:00",
+     "venue": "オクゼン不動産フットボールスタジアム",
+     "home": "九州大学",
+     "home_label": "九州学生1位",
+     "away": "京都産業大学",
+     "away_label": "関西学生2位（ワイルドカード）",
+     "home_score": 7,
+     "away_score": 12,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 4,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "14:00",
+     "venue": "オクゼン不動産フットボールスタジアム",
+     "home": "福岡大学",
+     "home_label": "九州学生1位",
+     "away": "早稲田大学",
+     "away_label": "関東学生2位（ワイルドカード）",
+     "home_score": 3,
+     "away_score": 9,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 5,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "11:00",
+     "venue": "岩沼市陸上競技場",
+     "home": "東北大学",
+     "home_label": "東北学生1位",
+     "away": "日本体育大学",
+     "away_label": "関東学生1位",
+     "home_score": 3,
+     "away_score": 11,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 6,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-11-14",
+     "time": "14:00",
+     "venue": "岩沼市陸上競技場",
+     "home": "東北大学",
+     "home_label": "東北学生1位",
+     "away": "慶應義塾大学",
+     "away_label": "関東学生1位",
+     "home_score": 5,
+     "away_score": 9,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 7,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-11-15",
+     "time": "10:00",
+     "venue": "CSアセット港サッカー場",
+     "home": "名古屋大学",
+     "home_label": "東海学生1位",
+     "away": "酪農学園大学",
+     "away_label": "北海道学生1位",
+     "home_score": 7,
+     "away_score": 8,
+     "extra_time": true,
+     "pk": null
+    },
+    {
+     "no": 8,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-11-15",
+     "time": "14:00",
+     "venue": "CSアセット港サッカー場",
+     "home": "名古屋大学",
+     "home_label": "東海学生1位",
+     "away": "北海道大学",
+     "away_label": "北海道学生1位",
+     "home_score": 5,
+     "away_score": 2,
+     "extra_time": false,
+     "pk": null
+    }
+   ]
+  },
+  {
+   "id": "semifinal",
+   "name": "準決勝",
+   "note": "京都会場（11月29日）と東京会場（12月6日）の2会場。勝者が決勝に進む。",
+   "groups": [],
+   "knockout": [
+    {
+     "no": 9,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-11-29",
+     "time": "11:00",
+     "venue": "たけびしスタジアム京都",
+     "home": "関西学院大学",
+     "home_label": "関西学生1位",
+     "away": "京都産業大学",
+     "away_label": "関西学生2位（ワイルドカード）",
+     "home_score": 13,
+     "away_score": 4,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 10,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-11-29",
+     "time": "14:00",
+     "venue": "たけびしスタジアム京都",
+     "home": "関西学院大学",
+     "home_label": "関西学生1位",
+     "away": "早稲田大学",
+     "away_label": "関東学生2位（ワイルドカード）",
+     "home_score": 4,
+     "away_score": 10,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 11,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-12-06",
+     "time": "11:00",
+     "venue": "大井ホッケー競技場 メインピッチ",
+     "home": "日本体育大学",
+     "home_label": "関東学生1位",
+     "away": "酪農学園大学",
+     "away_label": "北海道学生1位",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 12,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-12-06",
+     "time": "14:00",
+     "venue": "大井ホッケー競技場 メインピッチ",
+     "home": "慶應義塾大学",
+     "home_label": "関東学生1位",
+     "away": "名古屋大学",
+     "away_label": "東海学生1位",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "name": "決勝",
+   "note": "京都会場の勝者と東京会場の勝者が対戦する（男女とも同じ会場・同じ日）。",
+   "groups": [],
+   "knockout": [
+    {
+     "no": 13,
+     "stage": "女子",
+     "category": "女子",
+     "group": null,
+     "date": "2026-12-20",
+     "time": "11:00",
+     "venue": "スピアーズえどりくフィールド",
+     "home": null,
+     "home_label": "東京会場（12/6） 勝者",
+     "away": "関西学院大学",
+     "away_label": "関西学生1位",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null
+    },
+    {
+     "no": 14,
+     "stage": "男子",
+     "category": "男子",
+     "group": null,
+     "date": "2026-12-20",
+     "time": "15:00",
+     "venue": "スピアーズえどりくフィールド",
+     "home": null,
+     "home_label": "東京会場（12/6） 勝者",
+     "away": "早稲田大学",
+     "away_label": "関東学生2位（ワイルドカード）",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null
+    }
+   ]
+  }
+ ],
+ "entrants": [
+  {
+   "team": "北海道大学",
+   "category": "男子",
+   "region": "北海道",
+   "slot": "男子 北海道学生1位",
+   "qualification": "北海道学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "酪農学園大学",
+   "category": "女子",
+   "region": "北海道",
+   "slot": "女子 北海道学生1位",
+   "qualification": "北海道学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "東北大学",
+   "category": "男子",
+   "region": "東北",
+   "slot": "男子 東北学生1位",
+   "qualification": "東北学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "東北大学",
+   "category": "女子",
+   "region": "東北",
+   "slot": "女子 東北学生1位",
+   "qualification": "東北学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "慶應義塾大学",
+   "category": "男子",
+   "region": "関東",
+   "slot": "男子 関東学生1位",
+   "qualification": "関東学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "早稲田大学",
+   "category": "男子",
+   "region": "関東",
+   "slot": "男子 関東学生2位（ワイルドカード）",
+   "qualification": "関東学生リーグ戦2位（ワイルドカード）",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "日本体育大学",
+   "category": "女子",
+   "region": "関東",
+   "slot": "女子 関東学生1位",
+   "qualification": "関東学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "名古屋大学",
+   "category": "男子",
+   "region": "東海",
+   "slot": "男子 東海学生1位",
+   "qualification": "東海学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "名古屋大学",
+   "category": "女子",
+   "region": "東海",
+   "slot": "女子 東海学生1位",
+   "qualification": "東海学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "関西学院大学",
+   "category": "男子",
+   "region": "関西",
+   "slot": "男子 関西学生1位",
+   "qualification": "関西学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "関西学院大学",
+   "category": "女子",
+   "region": "関西",
+   "slot": "女子 関西学生1位",
+   "qualification": "関西学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "京都産業大学",
+   "category": "女子",
+   "region": "関西",
+   "slot": "女子 関西学生2位（ワイルドカード）",
+   "qualification": "関西学生リーグ戦2位（ワイルドカード）",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "岡山大学",
+   "category": "男子",
+   "region": "中四国",
+   "slot": "男子 中四国学生1位",
+   "qualification": "中四国学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "広島大学",
+   "category": "女子",
+   "region": "中四国",
+   "slot": "女子 中四国学生1位",
+   "qualification": "中四国学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "福岡大学",
+   "category": "男子",
+   "region": "九州",
+   "slot": "男子 九州学生1位",
+   "qualification": "九州学生リーグ戦1位",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "九州大学",
+   "category": "女子",
+   "region": "九州",
+   "slot": "女子 九州学生1位",
+   "qualification": "九州学生リーグ戦1位",
+   "start_round": "1回戦"
+  }
+ ],
+ "after": {
+  "name": "日清食品 presents 第36回ラクロス全日本選手権大会 A1",
+  "url": "https://www.lacrosse.gr.jp/national/63502/",
+  "date": "2027-01-17",
+  "venue": "大井ホッケー競技場 メインピッチ",
+  "times": {
+   "男子": "12:15",
+   "女子": "17:15"
+  },
+  "teams": {
+   "女子": {
+    "university": null,
+    "club": null
+   },
+   "男子": {
+    "university": null,
+    "club": null
+   }
+  }
+ }
+}

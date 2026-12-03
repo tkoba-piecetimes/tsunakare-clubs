@@ -14,7 +14,7 @@ import subprocess
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, datetime
 from html import escape
 from pathlib import Path
 import clubhouse
@@ -23,6 +23,7 @@ import experience
 import postprocess
 import related
 import seo_overrides
+import tournament
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1053,6 +1054,117 @@ def matchday_highlights(lg, today_iso):
     return f'<section class="highlights"><h2>今節の見どころ</h2><p class="report">{escape(text)}</p></section>'
 
 
+# ---------------------------------------------------------------- 全国大会（組み合わせ・日程・結果）
+# data/tournaments/<id>.json があれば /<id>/ にページを作り、ナビ・リーグ一覧・リーグトップから案内する。
+TOURNAMENTS = [
+    {"id": "national-2026", "nav": "全国大会", "label": "全日本大学選手権2026",
+     "guide": "lacrosse-national-championship-2026-schedule-guide",
+     "title": "第17回ラクロス全日本大学選手権大会（2026年度）男子・女子 組み合わせ・日程・結果・出場校"},
+]
+_tournaments = []   # 読み込めた大会（main() で設定）。要素: {"conf":..., "data":...}
+_team_pages = {}    # (チーム名（正規化）, 男子|女子) → チームページの相対パス（<リーグ>/clubs/<slug>/index.html）
+
+
+def _team_key(name):
+    """「慶應義塾大学」と「慶應義塾大」のような表記の違いを同じ学校として扱う。"""
+    return re.sub(r"大学$", "大", name.strip())
+
+
+def load_tournaments(leagues):
+    _tournaments.clear()
+    _team_pages.clear()
+    for lg in leagues:
+        for t in lg["teams"].values():
+            _team_pages.setdefault((_team_key(t["team"]), lg["meta"]["gender"]), f'{lg["code"]}/clubs/{t["slug"]}/index.html')
+    for conf in TOURNAMENTS:
+        base = DATA / "tournaments"
+        data = tournament.load(base / f'{conf["id"]}.json')
+        if data:
+            _tournaments.append({"conf": conf, "data": data})
+    NAV_ITEMS[:] = [x for x in NAV_ITEMS if not x[0].startswith(tuple(t["conf"]["id"] for t in _tournaments))]
+    for t in _tournaments:
+        NAV_ITEMS.insert(-1, (f'{t["conf"]["id"]}/index.html', t["conf"]["nav"]))
+    experience.tournament_links = [(f'/{t["conf"]["id"]}/', t["conf"]["nav"]) for t in _tournaments]
+
+
+def tournament_note(path, R="/"):
+    """リーグ一覧・リーグトップから全国大会ページへの案内。比較中のページ（related.holdout() の対象）には出さない。
+    path: 'leagues' / 'kanto-m' など（先頭・末尾の / なし）。"""
+    if not _tournaments or f"/{path}/" in related.holdout():
+        return ""
+    links = "、".join(f'<a href="{R}{t["conf"]["id"]}/">{escape(t["conf"]["label"])}の組み合わせ・日程・結果</a>'
+                      for t in _tournaments)
+    return f'<p class="source-note tournament-note">全国大会の最新情報は{links}で確認できます。</p>'
+
+
+def after_html(after, now, team_link):
+    """大学選手権の勝者が進む全日本選手権（A1）の日程。出場チームは公式の掲載後に校名が入る。"""
+    if not after or not after.get("date"):
+        return ""
+    teams = after.get("teams") or {}
+    rows = ""
+    for g in ("男子", "女子"):
+        t = after.get("times", {}).get(g)
+        u = (teams.get(g) or {}).get("university")
+        c = (teams.get(g) or {}).get("club")
+        link = (lambda n: team_link(n, g)) if team_link else None
+        uni = (f'<a href="{escape(link(u))}">{escape(u)}</a>' if u and link and link(u) else escape(u or "大学選手権の優勝校（未定）"))
+        club = escape(c or "クラブ選手権の優勝チーム（未定）")
+        rows += (f'<tr><td class="when">{escape(tournament.date_jp(after["date"]))}<br><span class="note">{escape(t or "未定")}</span></td>'
+                 f'<td class="vs">{uni} vs {club}</td><td class="stage">{g}</td>'
+                 f'<td class="venue">{escape(after.get("venue") or "会場未定")}</td></tr>')
+    return ('<section><h2>優勝校が進む全日本選手権（A1）</h2>'
+            f'<p class="note">大学選手権の優勝校と、全日本クラブ選手権の優勝チームが対戦する男女各1試合です'
+            f'（<a href="{escape(after["url"])}" rel="noopener">{escape(after["name"])}</a>）。'
+            '出場チームは両大会の決勝後に公式サイトで発表されます。</p>'
+            '<div class="tbl tour"><table><thead><tr><th>日付・時間</th><th>対戦</th><th>区分</th><th>会場</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></section>')
+
+
+def build_tournaments(articles, meta):
+    R = "../"
+    for t in _tournaments:
+        conf, data = t["conf"], t["data"]
+        now = datetime.now(tournament.JST)
+        canonical = f'{SITE_BASE}{conf["id"]}/'
+
+        def link(name, category=None):
+            key = (_team_key(name), category)
+            return R + _team_pages[key] if key in _team_pages else None
+
+        finals = tournament._finals(data)
+        fin_txt = ""
+        if finals and finals[0].get("date"):
+            fin_txt = (f'決勝は{tournament.date_jp(finals[0]["date"])}、会場は{finals[0]["venue"]}。'
+                       if finals[0].get("venue") else f'決勝は{tournament.date_jp(finals[0]["date"])}。')
+        done = sum(1 for m in tournament.iter_matches(data) if m.get("home_score") is not None)
+        desc = (f'{data["edition"]}{data["name"]}（男子・女子）{data["year"]}年度の組み合わせ・日程・結果・出場{len(data.get("entrants", []))}チームを、'
+                f'日本ラクロス協会の公式発表で確かめて更新。{fin_txt}')
+        guide = next((a for a in articles if a["slug"] == conf["guide"]), None)
+        crumb = f'全日本大学選手権{data["year"]}'
+        body = (f'<p class="breadcrumb"><a href="{R}leagues/">リーグ・順位表</a> › {escape(crumb)}</p>')
+        body += (f'<h1>{escape(data["edition"])}{escape(data["name"])}（男子・女子）'
+                 f'{data["year"]}年度 組み合わせ・日程・結果</h1>')
+        body += (f'<p class="lead">{escape(data["full_name"])}。日本ラクロス協会の公式発表で確かめた内容を、'
+                 f'{escape(tournament.as_of_jp(data["as_of"]))}時点で掲載しています（結果が出た試合{done}/{sum(1 for _ in tournament.iter_matches(data))}）。</p>')
+        body += tournament.overview_html(data) + tournament.next_html(data, now, link)
+        body += tournament.results_html(data, now, link)
+        body += after_html(data.get("after"), now, link)
+        body += tournament.entrants_html(data, link)
+        body += experience.data_band("tournament")
+        if guide:
+            body += (f'<p class="note">チケット・配信・直近5年の優勝校などは'
+                     f'<a href="{R}articles/{guide["slug"]}/index.html">{escape(guide["title"])}</a>にまとめています。</p>')
+        body += tournament.sources_html(data)
+        body += experience.contact_cta(R, "tournament")
+        tmeta = dict(meta, sources=data["sources"], fetched_at=data["as_of"])
+        write_page(conf["id"],
+                   page(R, f'{conf["title"]} | ラクロスマニア', body, tmeta, path=f'{conf["id"]}/', desc=desc,
+                        extra_head=(tournament.jsonld(data, SITE_BASE, canonical, team_label=club_label) + "\n"
+                                    + tournament.breadcrumb_jsonld([("リーグ・順位表", SITE_BASE + "leagues/"), (crumb, canonical)]) + "\n"),
+                        page_type="tournament"))
+
+
 # ---------------------------------------------------------------- portal
 
 def build_portal(leagues, articles, meta):
@@ -2038,6 +2150,14 @@ button.cta:disabled { opacity:.55; cursor:default; }
   border:1px solid var(--line); border-radius:4px; background:#fff; }
 tr[id^="term-"] { scroll-margin-top:80px; }
 tr[id^="term-"]:target { background:var(--accent-soft); }
+/* 全国大会ページの表: 日付・対戦・スコアをスマホの最初の画面に収める（対戦は折り返す） */
+.production-main .tour th, .production-main .tour td { padding:.5em .45em; font-size:.85rem; }
+.production-main .tour td.when { white-space:nowrap; line-height:1.4; }
+.production-main .tour td.vs { white-space:normal; min-width:9em; }
+.production-main .tour td.score { white-space:normal; min-width:4.2em; }
+.production-main .tour td.stage { white-space:normal; min-width:6em; }
+.production-main .tour td.venue { white-space:normal; min-width:8em; max-width:none; }
+.production-main .tour-st td:nth-child(2) { white-space:normal; min-width:7em; }
 """
 
 
@@ -2070,6 +2190,8 @@ def main():
     experience.shukatsu_cta_band = shukatsu_cta_band
     experience.gakuchika_data_band = gakuchika_data_band
     clubhouse.export_data(SITE, leagues)
+    load_tournaments(leagues)
+    experience.tournament_note = tournament_note
     build_portal(leagues, articles, global_meta)
     for route, name in [('leagues', 'リーグ・順位表'), ('my-teams', 'マイチーム')]:
         write_page(route, page('../', name + ' | ラクロスマニア', '', global_meta, path=route+'/'))
@@ -2077,6 +2199,7 @@ def main():
     for lg in leagues:
         build_league(lg, articles)
     build_articles(articles, global_meta)
+    build_tournaments(articles, global_meta)
     build_videos(global_meta)
     build_glossary(global_meta)
     build_contact(global_meta)

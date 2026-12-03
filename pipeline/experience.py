@@ -89,8 +89,19 @@ def mark(name, size='small'):
     d = IDENTITIES.get(name, {'mark':'—','color':'#647a70'})
     return f'<span class="team-badge team-badge--{size} team-badge--pair" style="--team-color:{d["color"]}" aria-hidden="true"><span>{e(d["mark"])}</span></span>'
 
+tournament_links = []   # 全国大会ページ [(href, ラベル)]（generate_site が設定。ナビに出す）
+tournament_note = None  # リーグ一覧・リーグトップの全国大会への案内（generate_site が設定）
+
+def _tour_nav(label_suffix=''):
+    return ''.join(f'<a href="{h}">{e(l)}</a>' for h,l in tournament_links)
+
 def header(meta):
-    return '''<a class="skip" href="#main">本文へ</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="ラクロスマニア 試合結果へ"><span class="brand-mark" aria-hidden="true">L<span>M</span></span><span>ラクロスマニア<small>JAPAN COLLEGE LACROSSE</small></span></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="/">試合結果</a><a href="/leagues/">リーグ・順位</a><a href="/articles/">読みもの</a><a href="/archive/">過去の記録</a><a href="/videos/">動画</a><a href="/contact/">お問い合わせ</a></nav><a class="myteam-link" href="/my-teams/">☆ マイチーム</a><button class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">メニュー</button></div><nav id="mobile-menu" hidden aria-label="全ページ"><a href="/">試合結果</a><a href="/leagues/">リーグ・順位表</a><a href="/articles/">読みもの</a><a href="/archive/">過去の記録</a><a href="/videos/">動画</a><a href="/glossary/">用語辞典</a><a href="/#support">部活の協賛</a><a href="/contact/">お問い合わせ</a></nav></header>'''
+    html = '''<a class="skip" href="#main">本文へ</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="ラクロスマニア 試合結果へ"><span class="brand-mark" aria-hidden="true">L<span>M</span></span><span>ラクロスマニア<small>JAPAN COLLEGE LACROSSE</small></span></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="/">試合結果</a><a href="/leagues/">リーグ・順位</a><a href="/articles/">読みもの</a><a href="/archive/">過去の記録</a><a href="/videos/">動画</a><a href="/contact/">お問い合わせ</a></nav><a class="myteam-link" href="/my-teams/">☆ マイチーム</a><button class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">メニュー</button></div><nav id="mobile-menu" hidden aria-label="全ページ"><a href="/">試合結果</a><a href="/leagues/">リーグ・順位表</a><a href="/articles/">読みもの</a><a href="/archive/">過去の記録</a><a href="/videos/">動画</a><a href="/glossary/">用語辞典</a><a href="/#support">部活の協賛</a><a href="/contact/">お問い合わせ</a></nav></header>'''
+    tn = _tour_nav()
+    if tn:
+        html = html.replace('<a href="/leagues/">リーグ・順位</a>', '<a href="/leagues/">リーグ・順位</a>' + tn, 1)
+        html = html.replace('<a href="/leagues/">リーグ・順位表</a>', '<a href="/leagues/">リーグ・順位表</a>' + tn, 1)
+    return html
 
 def mobile_nav():
     return '<nav class="bottom-nav" aria-label="モバイル主要ページ"><a href="/">試合結果</a><a href="/leagues/">リーグ・順位</a><a href="/articles/">読みもの</a><a href="/my-teams/">マイチーム</a></nav><div id="toast" role="status" aria-live="polite"></div>'
@@ -127,6 +138,10 @@ def gtag_onclick(event, position, **extra):
     params = ''.join(f"{k}:'{v}'," for k, v in extra.items())
     return (f'onclick="window.gtag&&gtag(\'event\',\'{event}\',{{{params}position:\'{position}\','
             'page_type:document.body.dataset.pageType})"')
+
+def tournament_hook(path):
+    """全国大会ページへの案内（比較中のページには出さない）。"""
+    return tournament_note(path) if tournament_note else ''
 
 def data_band(kind):
     """データページの学生向け帯（1ページ1つ。generate_site が差し込む）。"""
@@ -285,12 +300,12 @@ def matrices(lg):
 def enhance(path, body, meta):
     p=path.strip('/').split('/') if path.strip('/') else []
     if not p: return home(body,meta)
-    if p==['leagues']: return title('THE LEAGUES','リーグ・順位表','全国7地区・男女14リーグから探す。')+league_links()
+    if p==['leagues']: return title('THE LEAGUES','リーグ・順位表','全国7地区・男女14リーグから探す。')+league_links()+tournament_hook('leagues')
     if p==['my-teams']: return myteams()
     lg=next((x for x in LEAGUES if x['code']==p[0]),None)
     if lg:
         if len(p)==1:
-            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+data_band('league')+related('league',lg)
+            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+tournament_hook(lg['code'])+data_band('league')+related('league',lg)
         if len(p)==2 and p[1]=='standings': return data_tables('standings',lg,path,body,matrices(lg))
         if len(p)==2 and p[1]=='schedule': return data_tables('schedule',lg,path,body)
         if len(p)>2 and p[1]=='clubs':

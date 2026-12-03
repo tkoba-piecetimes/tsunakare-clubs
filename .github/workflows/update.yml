@@ -33,6 +33,8 @@ jobs:
         run: pip install pykakasi google-auth requests
       - name: Fetch JLA data
         run: python pipeline/fetch_jla.py
+      - name: Fetch national tournament (全日本大学選手権・JLA大会ページ。失敗時は前回の内容を残す)
+        run: python pipeline/fetch_national.py
       - id: auth
         name: Authenticate to Google Cloud (Workload Identity, keyless)
         uses: google-github-actions/auth@v2
