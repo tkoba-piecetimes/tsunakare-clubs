@@ -20,6 +20,7 @@ ARTICLES = []
 IDENTITIES = {}
 TODAY = ''
 shukatsu_cta_band = None  # generate_site が configure 時に差し込む（記事と同じ就活相談の帯）
+gakuchika_data_band = None  # 同上（データページ用のガクチカ資料の帯。引数は kind）
 REGIONS = ['全国', '関東', '関西', '東海', '北海道', '東北', '中四国', '九州']
 ALIASES = {
  '早稲田大学':['早大','わせだ','waseda'], '慶應義塾大学':['慶応','慶應','慶大','けいおう','keio'],
@@ -121,6 +122,16 @@ def card(lg,m):
     return f'<a class="match-card" href="{match_url(lg,m)}"><div class="match-meta"><span>{day} · {e(lg["label"])}</span><span class="state">{status(m)}</span></div>{lines}<div class="match-bottom"><span>{e(m.get("category") or "区分未記載")}</span><span>{"詳細 →" if played else e(time(m))}</span></div></a>'
 def cards(lg,rows): return '<div class="match-grid">'+''.join(card(lg,m) for m in rows)+'</div>' if rows else '<p class="empty-message">該当する試合は掲載されていません。</p>'
 
+def gtag_onclick(event, position, **extra):
+    """クリック計測の onclick 属性。設置場所(position)とページ種別(body の data-page-type)を付ける。"""
+    params = ''.join(f"{k}:'{v}'," for k, v in extra.items())
+    return (f'onclick="window.gtag&&gtag(\'event\',\'{event}\',{{{params}position:\'{position}\','
+            'page_type:document.body.dataset.pageType})"')
+
+def data_band(kind):
+    """データページの学生向け帯（1ページ1つ。generate_site が差し込む）。"""
+    return gakuchika_data_band(kind) if gakuchika_data_band else ''
+
 READING_HEADINGS = {'home':'この一戦を、もっと楽しむ。','league':'この一戦を、もっと楽しむ。','match':'この一戦を、もっと楽しむ。'}
 
 def related_scope(lg):
@@ -144,7 +155,7 @@ def data_tables(kind, lg, path, body, middle=''):
     """順位表・日程: 表の直後に学生向けの帯、その後に関連記事。末尾の問い合わせ案内は最後に残す。"""
     head,sep,contact=body.partition('<p class="contact-cta">')
     exclude=related_picks.linked_slugs(body)|seo_linked(path)
-    return head+middle+related(kind,lg,'',exclude)+sep+contact
+    return head+data_band(kind)+middle+related(kind,lg,'',exclude)+sep+contact
 
 def league_links():
     atlas = json.loads((Path(__file__).resolve().parents[1]/'assets/japan-regions.json').read_text(encoding='utf8'))
@@ -180,7 +191,7 @@ def center(code='',limit=12):
 def home(original,meta):
     support=re.search(r'<section class="support-hub".*?</section>',original,re.S)
     quiz=re.search(r'<section id="challenge".*?</section>',original,re.S)
-    return title('MATCH CENTER / COLLEGE LACROSSE','試合結果')+'<section id="my-teams" class="home-picks" hidden></section>'+f'<section id="results">{center()}{source(meta)}</section>'+f'''<section class="editorial-feature"><div class="editorial-photo"><img src="/assets/hero.jpg" alt="ラクロスのフィールド" width="1440" height="768" loading="lazy"></div><div class="editorial-copy"><div class="eyebrow">FIELD NOTES / 01</div><h2>スコアの向こうに、<br>チームの物語がある。</h2><p>勝った理由も、次の一歩も。<br>観戦、戦術、チーム運営を深く読む。</p><a class="button lime" href="/articles/lacrosse-spectator-guide/">観戦の楽しみ方を読む ↗</a></div></section><section id="leagues" class="section"><div class="section-heading"><div><div class="eyebrow">7 REGIONS / 14 LEAGUES</div><h2>リーグ・順位を探す</h2></div><a href="/leagues/">すべてのリーグ →</a></div>{league_links()}</section>'''+related('home')+ (support.group(0) if support else '')+(quiz.group(0) if quiz else '')+'<dialog id="club-dialog"><button class="dialog-close" aria-label="閉じる">×</button><div id="dialog-body"></div></dialog>'
+    return title('MATCH CENTER / COLLEGE LACROSSE','試合結果')+'<section id="my-teams" class="home-picks" hidden></section>'+f'<section id="results">{center()}{source(meta)}</section>'+data_band('home')+f'''<section class="editorial-feature"><div class="editorial-photo"><img src="/assets/hero.jpg" alt="ラクロスのフィールド" width="1440" height="768" loading="lazy"></div><div class="editorial-copy"><div class="eyebrow">FIELD NOTES / 01</div><h2>スコアの向こうに、<br>チームの物語がある。</h2><p>勝った理由も、次の一歩も。<br>観戦、戦術、チーム運営を深く読む。</p><a class="button lime" href="/articles/lacrosse-spectator-guide/">観戦の楽しみ方を読む ↗</a></div></section><section id="leagues" class="section"><div class="section-heading"><div><div class="eyebrow">7 REGIONS / 14 LEAGUES</div><h2>リーグ・順位を探す</h2></div><a href="/leagues/">すべてのリーグ →</a></div>{league_links()}</section>'''+related('home')+ (support.group(0) if support else '')+(quiz.group(0) if quiz else '')+'<dialog id="club-dialog"><button class="dialog-close" aria-label="閉じる">×</button><div id="dialog-body"></div></dialog>'
 
 def follow(lg,t): return f'<button class="button outline follow" data-save="{lg["code"]}/{e(t["slug"])}" data-team-name="{e(t["team"])}" aria-pressed="false">☆ マイチームに追加</button>'
 def team_stats(lg,t): return next((row for rows in lg['standings'].values() for row in rows if row['slug']==t['slug']),None)
@@ -197,7 +208,7 @@ def contact_feature_cta(rel):
     """チーム・大学ページ向け: 部の紹介記事（無料）の依頼導線。location=team-feature で計測。"""
     return ('<p class="contact-cta">この部の関係者の方へ：部の紹介記事を無料で作成します。'
             f'<a href="{rel}contact/index.html?type=feature" data-cta="contact_click" data-cta-location="team-feature" '
-            'onclick="window.gtag&&gtag(\'event\',\'contact_click\',{location:\'team-feature\'})">依頼する →</a></p>')
+            +gtag_onclick('contact_click','contact_team-feature',location='team-feature')+'>依頼する →</a></p>')
 
 
 def contact_cta(rel, location):
@@ -205,7 +216,7 @@ def contact_cta(rel, location):
     location: standings|schedule|match|team|result。クリックはGA4 contact_clickで計測。"""
     return ('<p class="contact-cta">掲載内容の誤りや、試合・チームに関する情報提供は編集部までお知らせください。'
             f'<a href="{rel}contact/index.html" data-cta="contact_click" data-cta-location="{location}" '
-            f'onclick="window.gtag&&gtag(\'event\',\'contact_click\',{{location:\'{location}\'}})">編集部に連絡する →</a></p>')
+            +gtag_onclick('contact_click',f'contact_{location}',location=location)+'>編集部に連絡する →</a></p>')
 
 
 def team(lg,t):
@@ -230,7 +241,7 @@ def match(lg,m):
         return f'<{tag} class="club-display"'+(f' href="{team_url(lg,t)}"' if tag=='a' else '')+f'>{mark(t["team"],"large")}<span class="club-name">{e(t["team"])}</span><small>{"チームを見る →" if tag=="a" else "対戦相手未確定"}</small></{tag}>'
     played=m['status']=='played'; scores=[m[s+'_score'] if played else '—' for s in ['home','away']]
     body=f'<p class="bread"><a href="/{lg["code"]}/">{e(lg["label"])}リーグ</a> / 試合詳細</p>'+title('MATCH REPORT / '+m.get('category',''),'試合詳細')+f'<section class="big-scoreboard"><div class="scoreboard-meta"><span>{e(lg["label"])} / {e(m.get("category", ""))}</span><span>{e(m.get("date") or "日付未確認")} · {e(time(m))}</span></div><div class="versus">{club(teams[0])}<div class="big-number" aria-label="{scores[0]}対{scores[1]}"><span>{scores[0]}</span><i>:</i><span>{scores[1]}</span></div>{club(teams[1])}</div><div class="scoreboard-footer"><span>{status(m)}</span><span>{e(m.get("venue") or "会場未確認")}</span></div></section>'
-    body+=source(lg['meta'])+'<section class="section"><div class="section-heading"><div><div class="eyebrow">TEAM CONTEXT / 最新掲載データ</div><h2>両校の現在地</h2></div><a href="/'+lg['code']+'/standings/">順位表 →</a></div><p class="source-note">順位と直近成績は最新掲載時点です。この試合当日の順位ではありません。</p><div class="team-context-grid">'
+    body+=source(lg['meta'])+data_band('match')+'<section class="section"><div class="section-heading"><div><div class="eyebrow">TEAM CONTEXT / 最新掲載データ</div><h2>両校の現在地</h2></div><a href="/'+lg['code']+'/standings/">順位表 →</a></div><p class="source-note">順位と直近成績は最新掲載時点です。この試合当日の順位ではありません。</p><div class="team-context-grid">'
     for t in teams:
         stat=team_stats(lg,t);future=upcoming([x for x in lg['matches'] if t['slug'] in (x['home_slug'],x['away_slug'])])
         body+=f'<section class="team-context"><h3>{e(t["team"])}</h3><p>{e(t["block"])}</p>'
@@ -274,7 +285,7 @@ def enhance(path, body, meta):
     lg=next((x for x in LEAGUES if x['code']==p[0]),None)
     if lg:
         if len(p)==1:
-            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+related('league',lg)
+            return title(lg['code'].upper(),lg['label']+'リーグ',lg['meta']['league'])+center(lg['code'])+source(meta)+data_band('league')+related('league',lg)
         if len(p)==2 and p[1]=='standings': return data_tables('standings',lg,path,body,matrices(lg))
         if len(p)==2 and p[1]=='schedule': return data_tables('schedule',lg,path,body)
         if len(p)>2 and p[1]=='clubs':

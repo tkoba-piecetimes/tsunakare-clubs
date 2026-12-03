@@ -93,7 +93,7 @@ def tunakare_link(url, campaign, event, label, *, cls="", pr=True, position="spo
     cls_attr = f' class="{escape(cls)}"' if cls else ""
     return (f'<a href="{href}"{cls_attr} target="_blank" rel="noopener sponsored" '
             f'data-cta="{escape(event)}" data-position="{escape(position)}" '
-            f"onclick=\"window.gtag&&gtag('event','{event}')\">{badge}{escape(label)}</a>")
+            + experience.gtag_onclick(event, position) + f">{badge}{escape(label)}</a>")
 
 WEEKDAYS_JP = ["月", "火", "水", "木", "金", "土", "日"]
 LEAGUE_ORDER = [
@@ -486,7 +486,7 @@ CTA_VIEW_SCRIPT = """<script>
   try {
     if (sessionStorage.getItem('gakuchika_sticky_dismissed') === '1') {
       var dismissed = document.getElementById('sticky-cta');
-      if (dismissed) dismissed.style.display = 'none';
+      if (dismissed) { dismissed.style.display = 'none'; document.body.classList.remove('has-sticky-cta'); }
     }
   } catch (e) {}
   var closeBtn = document.getElementById('sticky-cta-close');
@@ -494,6 +494,7 @@ CTA_VIEW_SCRIPT = """<script>
     closeBtn.addEventListener('click', function () {
       var bar = document.getElementById('sticky-cta');
       if (bar) bar.style.display = 'none';
+      document.body.classList.remove('has-sticky-cta');
       try { sessionStorage.setItem('gakuchika_sticky_dismissed', '1'); } catch (e) {}
     });
   }
@@ -504,7 +505,7 @@ CTA_VIEW_SCRIPT = """<script>
         if (entry.isIntersecting && !seen.has(entry.target)) {
           seen.add(entry.target);
           var el = entry.target;
-          window.gtag && gtag('event', 'cta_view', {cta: el.dataset.cta, position: el.dataset.position || el.dataset.ctaLocation});
+          window.gtag && gtag('event', 'cta_view', {cta: el.dataset.cta, position: el.dataset.position || el.dataset.ctaLocation, page_type: document.body.dataset.pageType});
         }
       });
     }, {threshold: 0.5});
@@ -526,7 +527,7 @@ def league_subnav(lg, L):
 
 
 def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="website",
-         subnav="", sitemap=True, sticky=""):
+         subnav="", sitemap=True, sticky="", page_type="other"):
     body = experience.enhance(path, body, meta)
     ov = seo_overrides.get(path)
     if ov:
@@ -578,7 +579,7 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
 <script src="{rel}assets/experience-core.js" defer></script>
 <script src="{rel}assets/experience.js" defer></script>
 </head>
-<body{body_cls}>
+<body{body_cls} data-page-type="{page_type}">
 {experience.header(meta)}
 {subnav}
 <main class="production-main" id="main" tabindex="-1" data-page="{escape(path or 'results')}">
@@ -594,6 +595,7 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
   </div>
 </footer>
 {experience.mobile_nav()}
+{sticky}
 {CTA_VIEW_SCRIPT}
 </body>
 </html>"""
@@ -768,7 +770,7 @@ def shukatsu_cta_band(position="shukatsu_cta_band"):
             f'<p class="shukatsu-cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
             f'<a class="cta" href="{escape(SHUKATSU_REGISTER_URL)}" rel="noopener" '
             f'data-cta="cv_shukatsu_click" data-position="{position}" '
-            'onclick="window.gtag&&gtag(\'event\',\'cv_shukatsu_click\')">無料で就活相談を始める →</a></section>')
+            + experience.gtag_onclick("cv_shukatsu_click", position) + '>無料で就活相談を始める →</a></section>')
 
 
 def sticky_bar():
@@ -786,6 +788,22 @@ def sticky_bar():
             f'<button type="button" class="sticky-cta-close" id="sticky-cta-close" '
             f'aria-label="閉じる">&times;</button>'
             f'</div>')
+
+
+def gakuchika_data_band(kind):
+    """データページ（トップ・リーグトップ・順位表・日程・試合）の学生向け帯。1ページに1つ、主データの直後に置く。
+    見た目は就活相談の帯（shukatsu_cta_band）と同じ。kind: home / league / standings / schedule / match。
+    クリックは cv_gakuchika_click（position=data_<kind>）。"""
+    heading = f"{SPORT_NAME}部の学生の方へ"
+    sub = "メールアドレス・学年・所属の入力で受け取れます。"
+    label = f"{SPORT_NAME}部のガクチカ、書き方テンプレ＆例文集（無料PDF）を受け取る"
+    url = tunakare_url(TUNAKARE_GAKUCHIKA, "gakuchika-data")
+    return (f'<section class="shukatsu-cta-band data-cta-band">'
+            '<span class="pr-badge pr-badge-light">PR</span>'
+            f'<p class="shukatsu-cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
+            f'<a class="cta" href="{escape(url)}" target="_blank" rel="noopener sponsored" '
+            f'data-cta="cv_gakuchika_click" data-position="data_{kind}" '
+            + experience.gtag_onclick("cv_gakuchika_click", f"data_{kind}") + f'>{escape(label)} →</a></section>')
 
 
 def build_support_section():
@@ -1024,7 +1042,7 @@ def matchday_highlights(lg, today_iso):
 
 def build_portal(leagues, articles, meta):
     body = clubhouse.portal(leagues, articles, meta, article_card)
-    write_page("", page("", "ラクロスマニア | 大学ラクロスの試合結果・順位・データ", body, meta))
+    write_page("", page("", "ラクロスマニア | 大学ラクロスの試合結果・順位・データ", body, meta, page_type="home"))
 
 
 # ---------------------------------------------------------------- league pages
@@ -1073,7 +1091,7 @@ def build_league(lg, articles):
     write_page(code, page(R, f'{league_name} 試合結果・日程・順位表 | ラクロスマニア', body, meta,
                           path=f"{code}/",
                           desc=f'{league_name}の試合結果・日程・順位表・チーム戦績を毎日更新。',
-                          subnav=sub))
+                          subnav=sub, page_type="league"))
 
     # ---- schedule / standings / teams
     R, L = "../../", "../"
@@ -1092,7 +1110,7 @@ def build_league(lg, articles):
     write_page(f"{code}/schedule",
                page(R, f'試合日程・結果 | {league_name} | ラクロスマニア', body, meta,
                     path=f"{code}/schedule/", desc=f'{league_name}の全試合日程と結果の一覧。',
-                    subnav=sub))
+                    subnav=sub, page_type="schedule"))
 
     body = f'<h1>順位表</h1><p class="lead">{escape(league_name)}</p>'
     for block, entries in standings.items():
@@ -1102,7 +1120,7 @@ def build_league(lg, articles):
     write_page(f"{code}/standings",
                page(R, f'順位表 | {league_name} | ラクロスマニア', body, meta,
                     path=f"{code}/standings/", desc=f'{league_name}の順位表。勝点・得失点差を毎日更新。',
-                    subnav=sub))
+                    subnav=sub, page_type="standings"))
 
     blocks: dict[str, list] = {}
     for info in lg["teams"].values():
@@ -1117,7 +1135,7 @@ def build_league(lg, articles):
     write_page(f"{code}/teams",
                page(R, f'チーム一覧 | {league_name} | ラクロスマニア', body, meta,
                     path=f"{code}/teams/", desc=f'{league_name}参加全チームの一覧。',
-                    subnav=sub))
+                    subnav=sub, page_type="teams"))
 
     # ---- club pages
     R, L = "../../../", "../../"
@@ -1163,7 +1181,7 @@ def build_league(lg, articles):
                    page(R, f'{name} 試合結果・日程・戦績 | ラクロスマニア', body, meta,
                         path=f"{code}/clubs/{slug}/",
                         desc=f'{name}の試合結果・今後の日程・戦績。{league_name} {block}所属。',
-                        subnav=sub, sticky=sticky_bar()))
+                        subnav=sub, sticky=sticky_bar(), page_type="team"))
 
     # ---- match pages
     for m in matches:
@@ -1196,7 +1214,7 @@ def build_league(lg, articles):
                    page(R, match_headline(m) + f' | {lg["label"]} | ラクロスマニア', body, meta,
                         path=f"{code}/matches/{m['id']}/", desc=report[:120], og_type="article",
                         extra_head=jsonld_sports_event(m, league_name, gender),
-                        subnav=sub))
+                        subnav=sub, page_type="match"))
 
     # ---- records
     if lg["has_records"]:
@@ -1311,7 +1329,8 @@ def build_articles(articles, meta):
     write_page("articles",
                page(rel, "読みもの（戦術・練習・チーム運営・分析） | ラクロスマニア", body, meta,
                     path="articles/",
-                    desc="大学ラクロスの戦術・練習メニュー・チーム運営・映像分析の実践的なノウハウ記事。"))
+                    desc="大学ラクロスの戦術・練習メニュー・チーム運営・映像分析の実践的なノウハウ記事。",
+                    page_type="article_index"))
     rel = "../../"
     glossary_terms = load_glossary_terms()
     for a in articles:
@@ -1341,7 +1360,7 @@ def build_articles(articles, meta):
         write_page(f"articles/{a['slug']}",
                    page(rel, f'{a["title"]} | ラクロスマニア', body, meta,
                         path=f'articles/{a["slug"]}/', desc=a["description"], og_type="article",
-                        extra_head=jsonld + "\n", sticky=sticky_bar()))
+                        extra_head=jsonld + "\n", sticky=sticky_bar(), page_type="article"))
 
 
 def build_videos(meta):
@@ -1951,6 +1970,9 @@ button.cta:disabled { opacity:.55; cursor:default; }
 .form-message-ok { color:var(--win, #15803d); }
 .form-message-error { color:var(--loss, #b91c1c); }
 
+.data-cta-band { padding:.8rem 1.1rem; margin:1.4rem 0 0; }
+.data-cta-band .cta { max-width:100%; }
+
 .sticky-cta { display:none; }
 
 @media (max-width:768px) {
@@ -1964,6 +1986,13 @@ button.cta:disabled { opacity:.55; cursor:default; }
   .sticky-cta .pr-badge { background:rgba(255,255,255,.2); color:#fff; }
   .sticky-cta-close { flex:0 0 auto; background:none; border:none; color:#fff; font-size:1.3rem;
     line-height:1; padding:.2em .4em; cursor:pointer; }
+  body.has-sticky-cta .sticky-cta { bottom:0; }
+}
+/* 640px以下は画面下のナビ（高さ57px＋安全領域）の上に置き、本文末尾・フッターが隠れない余白をとる */
+@media (max-width:640px) {
+  body.has-sticky-cta { padding-bottom:calc(57px + env(safe-area-inset-bottom, 0px) + 4.4rem); }
+  body.has-sticky-cta .sticky-cta { bottom:calc(57px + env(safe-area-inset-bottom, 0px)); }
+  body.has-sticky-cta #toast { bottom:calc(57px + env(safe-area-inset-bottom, 0px) + 4.4rem); }
 }
 
 /* ---- 読者レベル配慮: 図・用語の自動説明・入門バッジ ---- */
@@ -2024,6 +2053,7 @@ def main():
 
     experience.configure(leagues, articles, SITE)
     experience.shukatsu_cta_band = shukatsu_cta_band
+    experience.gakuchika_data_band = gakuchika_data_band
     clubhouse.export_data(SITE, leagues)
     build_portal(leagues, articles, global_meta)
     for route, name in [('leagues', 'リーグ・順位表'), ('my-teams', 'マイチーム')]:
