@@ -1059,7 +1059,7 @@ def matchday_highlights(lg, today_iso):
 TOURNAMENTS = [
     {"id": "national-2026", "nav": "全国大会", "label": "全日本大学選手権2026",
      "guide": "lacrosse-national-championship-2026-schedule-guide",
-     "title": "第17回ラクロス全日本大学選手権大会（2026年度）男子・女子 組み合わせ・日程・結果・出場校"},
+     "title": "ラクロス全日本大学選手権2026 組み合わせ・日程・結果（男子・女子）"},
 ]
 _tournaments = []   # 読み込めた大会（main() で設定）。要素: {"conf":..., "data":...}
 _team_pages = {}    # (チーム名（正規化）, 男子|女子) → チームページの相対パス（<リーグ>/clubs/<slug>/index.html）
@@ -1143,18 +1143,19 @@ def build_tournaments(articles, meta):
         guide = next((a for a in articles if a["slug"] == conf["guide"]), None)
         crumb = f'全日本大学選手権{data["year"]}'
         body = (f'<p class="breadcrumb"><a href="{R}leagues/">リーグ・順位表</a> › {escape(crumb)}</p>')
-        body += (f'<h1>{escape(data["edition"])}{escape(data["name"])}（男子・女子）'
-                 f'{data["year"]}年度 組み合わせ・日程・結果</h1>')
+        body += '<h1>ラクロス全日本大学選手権2026 組み合わせ・日程・結果</h1>'
         body += (f'<p class="lead">{escape(data["full_name"])}。日本ラクロス協会の公式発表で確かめた内容を、'
                  f'{escape(tournament.as_of_jp(data["as_of"]))}時点で掲載しています（結果が出た試合{done}/{sum(1 for _ in tournament.iter_matches(data))}）。</p>')
-        body += tournament.overview_html(data) + tournament.next_html(data, now, link)
+        body += tournament.next_html(data, now, link)
         body += tournament.results_html(data, now, link)
         body += after_html(data.get("after"), now, link)
+        body += tournament.overview_html(data)
         body += tournament.entrants_html(data, link)
         body += experience.data_band("tournament")
         if guide:
             body += (f'<p class="note">チケット・配信・直近5年の優勝校などは'
                      f'<a href="{R}articles/{guide["slug"]}/index.html">{escape(guide["title"])}</a>にまとめています。</p>')
+        body += experience.related("match", None, ["全日本大学選手権", "全国"], related.linked_slugs(body))
         body += tournament.sources_html(data)
         body += experience.contact_cta(R, "tournament")
         tmeta = dict(meta, sources=data["sources"], fetched_at=data["as_of"])

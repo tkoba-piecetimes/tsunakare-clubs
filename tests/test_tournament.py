@@ -54,6 +54,11 @@ class Render(unittest.TestCase):
         self.assertIn('<a href="../男子/A大学/">A大学</a>', html)
         self.assertTrue(all(c in ("男子", "女子") for _, c in calls))
 
+    def test_sections_order_next_results_overview_entrants(self):
+        html = tournament.render_sections(sample(), self.now)
+        heads = [html.index(f"<h2>{h}") for h in ("次の試合", "結果", "大会の概要", "出場校")]
+        self.assertEqual(heads, sorted(heads))
+
     def test_team_link_without_category_keeps_single_argument(self):
         data = sample()
         for m in tournament.iter_matches(data):
@@ -199,6 +204,24 @@ class FetchFailure(unittest.TestCase):
             finally:
                 fetch_national.OUT, fetch_national.fetch = orig_out, orig_fetch
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["keep"], True)
+
+
+class RelatedReads(unittest.TestCase):
+    def test_tournament_page_has_related_reads_without_holdout_slugs(self):
+        import json
+        import generate_site as gs
+        import related
+        hold = related.holdout_slugs()
+        articles = [{"slug": f"a{i}", "title": f"全国大会の見どころ{i}", "category": "観戦ガイド", "date": "2026-11-01",
+                     "description": "全国大会", "tags": []} for i in range(6)]
+        articles += [{"slug": s, "title": "全国大会の比較中記事", "category": "観戦ガイド", "date": "2026-11-01",
+                      "description": "全国大会", "tags": []} for s in hold]
+        gs.experience.ARTICLES = articles
+        html = gs.experience.related("match", None, ["全国"], set())
+        self.assertIn("context-reading", html)
+        self.assertIn("articles/a", html)
+        for s in hold:
+            self.assertNotIn(f"articles/{s}/", html)
 
 
 if __name__ == "__main__":
