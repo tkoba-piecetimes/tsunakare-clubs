@@ -19,7 +19,8 @@
          home_score|null, away_score|null, extra_time, pk:[h,a]|null}
         home/away が null のときは未確定の枠（home_label に「Aグループ1位」など）。
   試合・出場校の category（男子・女子など）がある大会は、チームページへのリンクを team_link(name, category) で引く。
-  entrant_unit（出場校の数え方。既定「校」）、start_word（開始時刻の呼び方。既定「キックオフ」）は任意。
+  entrant_unit（出場校の数え方。既定「校」）、start_word（開始時刻の呼び方。既定「キックオフ」）、
+  has_final（既定 true。決勝のない対戦表は false で概要の「決勝」行を出さない）、next_note（次の試合の注記）は任意。
   順位: {rank, team, points, played, won, drawn, lost, gf, ga, gd}
 日程・会場が未定の試合は date / time / venue が null。スコアが無い試合は home_score が null。
 """
@@ -226,7 +227,7 @@ def overview_html(data):
     rows = [("大会名", data["full_name"])]
     if first:
         rows.append(("期間", f'{date_jp(first)}〜{date_jp(last)}'))
-    if final and final.get("date"):
+    if final and final.get("date") and data.get("has_final", True):
         word = data.get("start_word", "キックオフ")
         finals = _finals(data)
         if len(finals) > 1 and all(m.get("time") for m in finals):
@@ -253,7 +254,7 @@ def next_html(data, now, team_link):
     picks = sorted((m for _, m in pairs.values()), key=_sort_key)[:NEXT_LIMIT]
     return ('<section><h2>次の試合</h2>'
             + match_table(picks, now, team_link, label=lambda m: stage_label(data, pairs[id(m)][0], m))
-            + '<p class="note">組み合わせが決まっていない準決勝・決勝は、前のラウンドの結果が出た後に校名が入ります。</p></section>')
+            + f'<p class="note">{escape(data.get("next_note", "組み合わせが決まっていない準決勝・決勝は、前のラウンドの結果が出た後に校名が入ります。"))}</p></section>')
 
 
 def results_html(data, now, team_link):
