@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" role="img">
+<title>キャッチの構えの例。スティックを体と平行に保ち、ヘッドを頭の横から肩の高さの範囲（ボックス）に置いて、出し手にポケットの面を見せる</title>
+<rect width="640" height="380" fill="#ffffff"/>
+<rect x="352" y="56" width="110" height="136" rx="6" fill="#fbe3a0" fill-opacity="0.55" stroke="#f2a900" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="260" cy="96" r="34" fill="#ffffff" stroke="#1f2a44" stroke-width="4"/>
+<path d="M 200 160 Q 260 138 320 160 L 330 300 L 190 300 Z" fill="#ffffff" stroke="#1f2a44" stroke-width="4" stroke-linejoin="round"/>
+<line x1="230" y1="300" x2="222" y2="356" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/>
+<line x1="298" y1="300" x2="306" y2="356" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/>
+<line x1="320" y1="176" x2="392" y2="222" stroke="#1f2a44" stroke-width="5" stroke-linecap="round"/>
+<line x1="322" y1="200" x2="392" y2="250" stroke="#1f2a44" stroke-width="5" stroke-linecap="round"/>
+<line x1="408" y1="150" x2="408" y2="340" stroke="#9aa3b2" stroke-width="10" stroke-linecap="round"/>
+<path d="M 394 150 C 392 100 396 72 408 70 C 420 72 424 100 422 150 Z" fill="#ffffff" stroke="#1f2a44" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="392" cy="222" r="7" fill="#1f2a44"/>
+<circle cx="392" cy="250" r="7" fill="#1f2a44"/>
+<line x1="590" y1="110" x2="440" y2="110" stroke="#2f6fd6" stroke-width="4"/>
+<polygon points="430,110 448,101 448,119" fill="#2f6fd6"/>
+<circle cx="600" cy="110" r="9" fill="#2f6fd6"/>
+<text x="470" y="52" font-size="16" font-weight="700" fill="#1f2a44">ボックス（頭の横〜肩の高さ）</text>
+<text x="470" y="136" font-size="14" fill="#4a5568">ここにヘッドを置く</text>
+<text x="428" y="214" font-size="14" fill="#1f2a44">スティックは体と平行</text>
+<text x="428" y="238" font-size="14" fill="#1f2a44">（体の真正面には立てない）</text>
+<text x="450" y="95" font-size="14" fill="#2f6fd6" font-weight="700">ボール</text>
+<text x="20" y="30" font-size="14" fill="#4a5568">構えの位置のイメージ図（人物とスティックは簡略化した模式図です）</text>
+<text x="20" y="372" font-size="12" fill="#4a5568">出典: Signature Lacrosse「How to Catch a Lacrosse Ball」、Medicine Man Lacrosse「Introduction to catching」の説明をもとに作図</text>
+</svg>
