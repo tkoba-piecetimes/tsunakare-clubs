@@ -730,23 +730,33 @@ CTA_BANDS = {
 }
 
 
+# 部員（選手・マネージャー・スタッフ）が読む記事の分類。cta: sponsor の記事でも、
+# 応援者向けの帯ではなく学生向けのガクチカ資料の帯を出す（frontmatter は変えず分類で決める）。
+PLAYER_CATEGORIES = frozenset({"コンディショニング", "トレーニング", "ポジション", "基礎スキル", "怪我予防", "用具", "部員向け", "学生生活"})
+
+
 # cta: の値から計測の position（cta_band_<種類>）に使う種類名への対応。値が違うものだけ書く。
 _CTA_BAND_KINDS = {"shukatsu": "gakuchika"}
 
 
-def article_cta_band(cta_key):
+def article_cta_band(cta_key, category=None):
     """記事frontmatterのcta値に応じたCTA帯（D3、2026-09-09改訂）。
 
     cta: sponsor の記事（自動生成の部活記事）は読者の大半が学生・保護者・OBのため、
     sponsor帯の直後に「取材してほしい部活を募集中」の副帯（outlineスタイル）を必ず追加する
     （就活相談の副帯は廃止）。cta: shukatsu はガクチカ資料DLの主帯になる。
+    分類が PLAYER_CATEGORIES（部員が読む記事）の cta: sponsor は、協賛の帯の代わりにガクチカ資料の帯を出す。
     計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
     cfg = CTA_BANDS.get(cta_key)
     if not cfg:
         return ""
+    position = f"cta_band_{_CTA_BAND_KINDS.get(cta_key, cta_key)}"
+    if cta_key == "sponsor" and category in PLAYER_CATEGORIES:
+        cfg = CTA_BANDS["shukatsu"]
+        position = "cta_band_gakuchika_player"
     link = tunakare_link(cfg["url"], cfg["campaign"], cfg["event"], cfg["label"],
-                          cls="cta", position=f"cta_band_{_CTA_BAND_KINDS.get(cta_key, cta_key)}")
+                          cls="cta", position=position)
     band = (f'<section class="article-cta"><h2>{escape(cfg["title"])}</h2>'
             f'<p>{escape(cfg["text"])}</p><p>{link}</p></section>')
     if cta_key == "sponsor":
@@ -1356,7 +1366,7 @@ def build_articles(articles, meta):
         body += f'<div class="article">{art_html}</div>'
         if 'class="term"' in art_html:
             body += TERM_TIP_SCRIPT
-        body += article_cta_band(a.get("cta", "none"))
+        body += article_cta_band(a.get("cta", "none"), a.get("category"))
         body += shukatsu_cta_band()
         body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
         jsonld = postprocess.article_jsonld(
