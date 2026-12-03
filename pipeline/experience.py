@@ -132,6 +132,8 @@ def data_band(kind):
     """データページの学生向け帯（1ページ1つ。generate_site が差し込む）。"""
     return gakuchika_data_band(kind) if gakuchika_data_band else ''
 
+# チームページの関連記事の末尾に常に添える協賛系の記事（部費・クラウドファンディング）。比較中ページ（holdout）の除外は受けない。
+TEAM_SUPPORT_SLUGS = ['lacrosse-club-budget','lacrosse-club-crowdfunding-guide']
 READING_HEADINGS = {'home':'この一戦を、もっと楽しむ。','league':'この一戦を、もっと楽しむ。','match':'この一戦を、もっと楽しむ。'}
 
 def related_scope(lg):
@@ -143,6 +145,9 @@ def related(kind, lg=None, label='', exclude=()):
     """ページ末尾の関連記事（related.py で選定）。ページにすでにある記事リンクは重複させない。"""
     picks=related_picks.for_data_page(kind,label,ARTICLES,2 if kind=='home' else 4,news_key=lg['code'] if lg else None,
                                       scope=related_scope(lg) if lg else (),exclude=exclude)
+    if kind=='team':
+        have={a['slug'] for a in picks}
+        picks=picks+[a for s in TEAM_SUPPORT_SLUGS for a in ARTICLES if a['slug']==s and s not in have and s not in exclude]
     links=''.join(f'<a class="related-story" href="/articles/{e(a["slug"])}/"><span>{e(a["category"])}</span><strong>{e(a["title"])}</strong><b aria-hidden="true">↗</b></a>' for a in picks)
     return f'<section class="context-reading"><div class="eyebrow">AFTER THE SCORE</div><h2>{READING_HEADINGS.get(kind,"関連する読みもの")}</h2>{links}<div class="context-pr"><small>部活の協賛 / PR</small><a href="/#support">遠征費・用具費など、チームの活動を支える協賛について →</a></div></section>'
 
