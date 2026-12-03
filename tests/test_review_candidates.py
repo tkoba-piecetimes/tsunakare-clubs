@@ -16,7 +16,7 @@ def match(day, status="played", cat="1部", n=0):
 
 def league(matches):
     teams = {"A": {"slug": "a"}, "B": {"slug": "b"}}
-    meta = {"league": "テストリーグ", "source_url": "https://example.com/", "fetched_at": "2026-12-01T00:00:00"}
+    meta = {"league": "テストリーグ", "source": "テスト協会", "source_url": "https://example.com/", "fetched_at": "2026-12-01T00:00:00"}
     return {"code": "test-m", "matches": matches, "standings": {"1部": []}, "teams": teams, "meta": meta, "history": []}
 
 
