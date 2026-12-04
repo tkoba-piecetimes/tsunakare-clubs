@@ -118,6 +118,9 @@ table.detail td { white-space:normal; }
 .placeholder .todo { color:var(--sub); background:var(--surface);
   border:1px dashed var(--line); border-radius:12px; padding:.8rem; font-size:.85rem; }
 .sponsor p { margin:.7em 0; }
+.standings-entry-row { margin:.8rem 0; }
+.standings-entry-row p { margin:.3rem 0; }
+.standings-recent ul { margin:.3rem 0 .8rem; padding-left:1.2rem; }
 .article-cta { background:var(--surface); border:1px solid var(--line);
   border-left:4px solid var(--navy-2); border-radius:12px; padding:1.1rem 1.3rem; margin-top:1.6rem;
   box-shadow:0 1px 3px rgba(7,26,51,.06); }
@@ -168,6 +171,9 @@ button.cta:disabled { opacity:.55; cursor:default; }
 .form-message-ok { color:var(--win, #15803d); }
 .form-message-error { color:var(--loss, #b91c1c); }
 
+.data-cta-band { padding:.8rem 1.1rem; margin:1.4rem 0 0; }
+.data-cta-band .cta { max-width:100%; }
+
 .sticky-cta { display:none; }
 
 @media (max-width:768px) {
@@ -181,6 +187,13 @@ button.cta:disabled { opacity:.55; cursor:default; }
   .sticky-cta .pr-badge { background:rgba(255,255,255,.2); color:#fff; }
   .sticky-cta-close { flex:0 0 auto; background:none; border:none; color:#fff; font-size:1.3rem;
     line-height:1; padding:.2em .4em; cursor:pointer; }
+  body.has-sticky-cta .sticky-cta { bottom:0; }
+}
+/* 640px以下は画面下のナビ（高さ57px＋安全領域）の上に置き、本文末尾・フッターが隠れない余白をとる */
+@media (max-width:640px) {
+  body.has-sticky-cta { padding-bottom:calc(57px + env(safe-area-inset-bottom, 0px) + 4.4rem); }
+  body.has-sticky-cta .sticky-cta { bottom:calc(57px + env(safe-area-inset-bottom, 0px)); }
+  body.has-sticky-cta #toast { bottom:calc(57px + env(safe-area-inset-bottom, 0px) + 4.4rem); }
 }
 
 /* ---- 読者レベル配慮: 図・用語の自動説明・入門バッジ ---- */
@@ -211,3 +224,11 @@ button.cta:disabled { opacity:.55; cursor:default; }
   border:1px solid var(--line); border-radius:4px; background:#fff; }
 tr[id^="term-"] { scroll-margin-top:80px; }
 tr[id^="term-"]:target { background:var(--accent-soft); }
+/* 全国大会ページの表: 日付・対戦・スコアをスマホの最初の画面に収める（対戦は折り返す） */
+.production-main .tour th, .production-main .tour td { padding:.5em .45em; font-size:.85rem; }
+.production-main .tour td.when { white-space:nowrap; line-height:1.4; }
+.production-main .tour td.vs { white-space:normal; min-width:9em; }
+.production-main .tour td.score { white-space:normal; min-width:4.2em; }
+.production-main .tour td.stage { white-space:normal; min-width:6em; }
+.production-main .tour td.venue { white-space:normal; min-width:8em; max-width:none; }
+.production-main .tour-st td:nth-child(2) { white-space:normal; min-width:7em; }
