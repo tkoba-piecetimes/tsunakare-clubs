@@ -701,14 +701,14 @@
    },
    {
     "date": "20261204",
-    "users": 50,
-    "pageviews": 136,
-    "sessions": 56
+    "users": 52,
+    "pageviews": 147,
+    "sessions": 60
    }
   ],
-  "total_users": 10667,
-  "total_pageviews": 37025,
-  "total_sessions": 12993
+  "total_users": 10669,
+  "total_pageviews": 37036,
+  "total_sessions": 12997
  },
  "gsc": {
   "daily": [
