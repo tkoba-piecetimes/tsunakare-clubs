@@ -707,14 +707,14 @@
    },
    {
     "date": "20261205",
-    "users": 61,
-    "pageviews": 115,
-    "sessions": 68
+    "users": 85,
+    "pageviews": 175,
+    "sessions": 96
    }
   ],
-  "total_users": 10752,
-  "total_pageviews": 37242,
-  "total_sessions": 13094
+  "total_users": 10776,
+  "total_pageviews": 37302,
+  "total_sessions": 13122
  },
  "gsc": {
   "daily": [
