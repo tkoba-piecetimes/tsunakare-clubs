@@ -725,14 +725,14 @@
    },
    {
     "date": "20261208",
-    "users": 71,
-    "pageviews": 196,
-    "sessions": 80
+    "users": 102,
+    "pageviews": 267,
+    "sessions": 119
    }
   ],
-  "total_users": 11435,
-  "total_pageviews": 38964,
-  "total_sessions": 13909
+  "total_users": 11466,
+  "total_pageviews": 39035,
+  "total_sessions": 13948
  },
  "gsc": {
   "daily": [
