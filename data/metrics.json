@@ -737,14 +737,14 @@
    },
    {
     "date": "20261210",
-    "users": 14,
-    "pageviews": 62,
-    "sessions": 18
+    "users": 60,
+    "pageviews": 169,
+    "sessions": 68
    }
   ],
-  "total_users": 11615,
-  "total_pageviews": 39446,
-  "total_sessions": 14115
+  "total_users": 11661,
+  "total_pageviews": 39553,
+  "total_sessions": 14165
  },
  "gsc": {
   "daily": [
