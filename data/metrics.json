@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09",
+ "updated_at": "2026-12-10",
  "release_date": "2026-08-09",
  "ga": {
   "daily": [
@@ -727,18 +727,24 @@
     "date": "20261208",
     "users": 135,
     "pageviews": 348,
-    "sessions": 155
+    "sessions": 154
    },
    {
     "date": "20261209",
-    "users": 37,
-    "pageviews": 80,
-    "sessions": 40
+    "users": 102,
+    "pageviews": 268,
+    "sessions": 114
+   },
+   {
+    "date": "20261210",
+    "users": 14,
+    "pageviews": 62,
+    "sessions": 18
    }
   ],
-  "total_users": 11536,
-  "total_pageviews": 39196,
-  "total_sessions": 14024
+  "total_users": 11615,
+  "total_pageviews": 39446,
+  "total_sessions": 14115
  },
  "gsc": {
   "daily": [
@@ -1461,30 +1467,36 @@
     "clicks": 239,
     "impressions": 2830,
     "position": 5.3
+   },
+   {
+    "date": "2026-12-07",
+    "clicks": 113,
+    "impressions": 1502,
+    "position": 5.9
    }
   ],
-  "total_clicks": 7552,
-  "total_impressions": 80576,
+  "total_clicks": 7665,
+  "total_impressions": 82078,
   "top_queries": [
    {
     "query": "ラクロス 大学 関東 順位",
-    "clicks": 293,
-    "impressions": 943
+    "clicks": 294,
+    "impressions": 953
    },
    {
     "query": "ラクロスマニア",
-    "clicks": 148,
-    "impressions": 275
+    "clicks": 149,
+    "impressions": 276
    },
    {
     "query": "ラクロス 大学 ランキング 男子",
-    "clicks": 78,
-    "impressions": 336
+    "clicks": 84,
+    "impressions": 343
    },
    {
     "query": "ラクロス 大学 ランキング 関西",
     "clicks": 56,
-    "impressions": 232
+    "impressions": 234
    },
    {
     "query": "ラクロス 関東 学生 リーグ 2026 結果",
@@ -1499,12 +1511,12 @@
    {
     "query": "関西ラクロスリーグ",
     "clicks": 41,
-    "impressions": 947
+    "impressions": 950
    },
    {
     "query": "ラクロス 大学 ランキング 女子",
     "clicks": 38,
-    "impressions": 462
+    "impressions": 468
    },
    {
     "query": "第３４回東海学生ラクロスリーグ戦女子日程",
@@ -1512,9 +1524,9 @@
     "impressions": 37
    },
    {
-    "query": "ラクロス 大学 女子 ランキング 関東",
+    "query": "ラクロス ルール",
     "clicks": 35,
-    "impressions": 168
+    "impressions": 1788
    }
   ]
  }

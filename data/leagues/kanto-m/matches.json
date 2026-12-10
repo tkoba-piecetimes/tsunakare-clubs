@@ -1539,9 +1539,9 @@
   "home_slug": "tokyo-rika",
   "away_slug": "kanagawa",
   "venue": "獨協大学人工芝グラウンドAコート",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 9,
+  "away_score": 4,
   "note": ""
  },
  {
