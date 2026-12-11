@@ -743,14 +743,14 @@
    },
    {
     "date": "20261211",
-    "users": 36,
-    "pageviews": 156,
-    "sessions": 45
+    "users": 55,
+    "pageviews": 187,
+    "sessions": 67
    }
   ],
-  "total_users": 11745,
-  "total_pageviews": 39825,
-  "total_sessions": 14273
+  "total_users": 11764,
+  "total_pageviews": 39856,
+  "total_sessions": 14295
  },
  "gsc": {
   "daily": [
