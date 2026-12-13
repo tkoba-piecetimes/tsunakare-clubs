@@ -755,14 +755,14 @@
    },
    {
     "date": "20261213",
-    "users": 98,
-    "pageviews": 298,
-    "sessions": 122
+    "users": 113,
+    "pageviews": 332,
+    "sessions": 140
    }
   ],
-  "total_users": 12089,
-  "total_pageviews": 40880,
-  "total_sessions": 14686
+  "total_users": 12104,
+  "total_pageviews": 40914,
+  "total_sessions": 14704
  },
  "gsc": {
   "daily": [
