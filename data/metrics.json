@@ -767,14 +767,20 @@
    },
    {
     "date": "20261215",
-    "users": 119,
-    "pageviews": 300,
-    "sessions": 140
+    "users": 146,
+    "pageviews": 370,
+    "sessions": 175
+   },
+   {
+    "date": "20261216",
+    "users": 16,
+    "pageviews": 23,
+    "sessions": 17
    }
   ],
-  "total_users": 12444,
-  "total_pageviews": 41980,
-  "total_sessions": 15108
+  "total_users": 12487,
+  "total_pageviews": 42073,
+  "total_sessions": 15160
  },
  "gsc": {
   "daily": [
