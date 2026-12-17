@@ -779,14 +779,14 @@
    },
    {
     "date": "20261217",
-    "users": 5,
-    "pageviews": 16,
-    "sessions": 5
+    "users": 11,
+    "pageviews": 27,
+    "sessions": 12
    }
   ],
-  "total_users": 12605,
-  "total_pageviews": 42367,
-  "total_sessions": 15307
+  "total_users": 12611,
+  "total_pageviews": 42378,
+  "total_sessions": 15314
  },
  "gsc": {
   "daily": [
