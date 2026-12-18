@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2026-12-19",
  "release_date": "2026-08-09",
  "ga": {
   "daily": [
@@ -785,14 +785,14 @@
    },
    {
     "date": "20261218",
-    "users": 81,
-    "pageviews": 201,
-    "sessions": 88
+    "users": 112,
+    "pageviews": 316,
+    "sessions": 123
    }
   ],
-  "total_users": 12767,
-  "total_pageviews": 42806,
-  "total_sessions": 15487
+  "total_users": 12798,
+  "total_pageviews": 42921,
+  "total_sessions": 15522
  },
  "gsc": {
   "daily": [
