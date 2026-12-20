@@ -9,7 +9,7 @@
  "organizer": "公益社団法人日本ラクロス協会",
  "entrant_unit": "チーム",
  "start_word": "開始",
- "as_of": "2026-12-20T08:54:45+09:00",
+ "as_of": "2026-12-20T22:33:14+09:00",
  "sources": [
   {
    "label": "日本ラクロス協会 日清食品 presents 第17回ラクロス全日本大学選手権大会（試合日程・結果）",
@@ -263,8 +263,8 @@
      "home_label": "関東学生1位",
      "away": "関西学院大学",
      "away_label": "関西学生1位",
-     "home_score": null,
-     "away_score": null,
+     "home_score": 7,
+     "away_score": 5,
      "extra_time": false,
      "pk": null
     },
@@ -280,8 +280,8 @@
      "home_label": "関東学生1位",
      "away": "早稲田大学",
      "away_label": "関東学生2位（ワイルドカード）",
-     "home_score": null,
-     "away_score": null,
+     "home_score": 9,
+     "away_score": 3,
      "extra_time": false,
      "pk": null
     }
