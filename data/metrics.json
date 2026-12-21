@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20",
+ "updated_at": "2026-12-21",
  "release_date": "2026-08-09",
  "ga": {
   "daily": [
@@ -797,14 +797,20 @@
    },
    {
     "date": "20261220",
-    "users": 280,
-    "pageviews": 704,
-    "sessions": 319
+    "users": 335,
+    "pageviews": 865,
+    "sessions": 383
+   },
+   {
+    "date": "20261221",
+    "users": 24,
+    "pageviews": 57,
+    "sessions": 28
    }
   ],
-  "total_users": 13377,
-  "total_pageviews": 44594,
-  "total_sessions": 16194
+  "total_users": 13456,
+  "total_pageviews": 44812,
+  "total_sessions": 16286
  },
  "gsc": {
   "daily": [
@@ -1599,45 +1605,51 @@
     "clicks": 155,
     "impressions": 2184,
     "position": 5.6
+   },
+   {
+    "date": "2026-12-19",
+    "clicks": 238,
+    "impressions": 4914,
+    "position": 5.9
    }
   ],
-  "total_clicks": 8659,
-  "total_impressions": 98046,
+  "total_clicks": 8897,
+  "total_impressions": 102960,
   "top_queries": [
    {
     "query": "ラクロス 大学 関東 順位",
-    "clicks": 317,
-    "impressions": 1011
+    "clicks": 325,
+    "impressions": 1028
    },
    {
     "query": "ラクロスマニア",
-    "clicks": 163,
-    "impressions": 294
+    "clicks": 164,
+    "impressions": 295
    },
    {
     "query": "ラクロス 大学 ランキング 男子",
-    "clicks": 97,
-    "impressions": 371
+    "clicks": 100,
+    "impressions": 377
    },
    {
     "query": "ラクロス ルール",
-    "clicks": 70,
-    "impressions": 2443
+    "clicks": 81,
+    "impressions": 2540
    },
    {
     "query": "ラクロス 大学 ランキング 関西",
     "clicks": 63,
-    "impressions": 244
+    "impressions": 247
    },
    {
     "query": "ラクロス 大学 ランキング 女子",
-    "clicks": 55,
-    "impressions": 552
+    "clicks": 56,
+    "impressions": 565
    },
    {
     "query": "ラクロス 関東 学生 リーグ 2026 結果",
-    "clicks": 55,
-    "impressions": 290
+    "clicks": 56,
+    "impressions": 292
    },
    {
     "query": "関東学生 ラクロス 1部女子",
@@ -1645,14 +1657,14 @@
     "impressions": 259
    },
    {
-    "query": "関西ラクロスリーグ",
-    "clicks": 42,
-    "impressions": 976
+    "query": "ラクロス 関東学生リーグ 2026",
+    "clicks": 47,
+    "impressions": 477
    },
    {
-    "query": "ラクロス 関東学生リーグ 2026",
-    "clicks": 40,
-    "impressions": 452
+    "query": "関西ラクロスリーグ",
+    "clicks": 43,
+    "impressions": 979
    }
   ]
  }
