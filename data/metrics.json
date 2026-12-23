@@ -809,20 +809,20 @@
    },
    {
     "date": "20261222",
-    "users": 144,
-    "pageviews": 392,
+    "users": 145,
+    "pageviews": 393,
     "sessions": 160
    },
    {
     "date": "20261223",
-    "users": 3,
-    "pageviews": 6,
-    "sessions": 4
+    "users": 10,
+    "pageviews": 26,
+    "sessions": 14
    }
   ],
-  "total_users": 13748,
-  "total_pageviews": 45619,
-  "total_sessions": 16628
+  "total_users": 13756,
+  "total_pageviews": 45640,
+  "total_sessions": 16638
  },
  "gsc": {
   "daily": [
@@ -1629,40 +1629,46 @@
     "clicks": 185,
     "impressions": 3421,
     "position": 6.3
+   },
+   {
+    "date": "2026-12-21",
+    "clicks": 89,
+    "impressions": 1886,
+    "position": 6.1
    }
   ],
-  "total_clicks": 9082,
-  "total_impressions": 106381,
+  "total_clicks": 9171,
+  "total_impressions": 108267,
   "top_queries": [
    {
     "query": "ラクロス 大学 関東 順位",
-    "clicks": 330,
-    "impressions": 1041
+    "clicks": 335,
+    "impressions": 1051
    },
    {
     "query": "ラクロスマニア",
-    "clicks": 166,
-    "impressions": 298
+    "clicks": 168,
+    "impressions": 301
    },
    {
     "query": "ラクロス 大学 ランキング 男子",
-    "clicks": 102,
-    "impressions": 383
+    "clicks": 103,
+    "impressions": 385
    },
    {
     "query": "ラクロス ルール",
-    "clicks": 84,
-    "impressions": 2603
+    "clicks": 86,
+    "impressions": 2640
    },
    {
     "query": "ラクロス 大学 ランキング 関西",
-    "clicks": 63,
-    "impressions": 249
+    "clicks": 66,
+    "impressions": 253
    },
    {
     "query": "ラクロス 大学 ランキング 女子",
-    "clicks": 59,
-    "impressions": 586
+    "clicks": 61,
+    "impressions": 603
    },
    {
     "query": "ラクロス 関東 学生 リーグ 2026 結果",
@@ -1672,17 +1678,17 @@
    {
     "query": "関東学生 ラクロス 1部女子",
     "clicks": 52,
-    "impressions": 261
+    "impressions": 262
    },
    {
     "query": "ラクロス 関東学生リーグ 2026",
     "clicks": 47,
-    "impressions": 483
+    "impressions": 488
    },
    {
     "query": "関西ラクロスリーグ",
     "clicks": 43,
-    "impressions": 980
+    "impressions": 981
    }
   ]
  }
