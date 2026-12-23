@@ -849,9 +849,9 @@
   "home_slug": "kounandaigaku-2buburokku5kurai",
   "away_slug": "oosakakyouikudaigaku-3buburokku3kurai",
   "venue": "鶴見緑地スタジアム",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 7,
+  "away_score": 4,
   "note": ""
  },
  {
@@ -864,9 +864,9 @@
   "home_slug": "koubegakuindaigaku-2buburokku6kurai",
   "away_slug": "oosakakouritsudaigaku-3buburokku2kurai",
   "venue": "鶴見緑地スタジアム",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 4,
+  "away_score": 1,
   "note": ""
  },
  {
@@ -879,9 +879,9 @@
   "home_slug": "kyoutokougeisen-idaigaku-2buburokku7kurai",
   "away_slug": "ottemongakuindaigaku-3buburokku1kurai",
   "venue": "鶴見緑地スタジアム",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 3,
+  "away_score": 8,
   "note": ""
  }
 ]

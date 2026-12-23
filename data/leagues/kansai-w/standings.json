@@ -143,6 +143,20 @@
    "goals_for": 80
   },
   {
+   "team": "京都女子大学",
+   "slug": "kyoto-joshi",
+   "points": 7,
+   "games": 6,
+   "wins": 2,
+   "draws": 1,
+   "losses": 3,
+   "gf": 63,
+   "ga": 52,
+   "rank": 4,
+   "goal_diff": "+11",
+   "goals_for": 63
+  },
+  {
    "team": "大阪教育大学",
    "slug": "oosakakyouiku",
    "points": 7,
@@ -152,23 +166,9 @@
    "losses": 3,
    "gf": 53,
    "ga": 51,
-   "rank": 4,
+   "rank": 5,
    "goal_diff": "+2",
    "goals_for": 53
-  },
-  {
-   "team": "京都女子大学",
-   "slug": "kyoto-joshi",
-   "points": 4,
-   "games": 5,
-   "wins": 1,
-   "draws": 1,
-   "losses": 3,
-   "gf": 32,
-   "ga": 49,
-   "rank": 5,
-   "goal_diff": "-17",
-   "goals_for": 32
   },
   {
    "team": "京都工芸繊維大学",
@@ -188,15 +188,15 @@
    "team": "神戸女学院大学",
    "slug": "kobe-jogakuin",
    "points": 0,
-   "games": 5,
+   "games": 6,
    "wins": 0,
    "draws": 0,
-   "losses": 5,
-   "gf": 20,
-   "ga": 113,
+   "losses": 6,
+   "gf": 23,
+   "ga": 144,
    "rank": 7,
-   "goal_diff": "-93",
-   "goals_for": 20
+   "goal_diff": "-121",
+   "goals_for": 23
   }
  ],
  "3部 Aブロック": [

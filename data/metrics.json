@@ -811,18 +811,18 @@
     "date": "20261222",
     "users": 145,
     "pageviews": 393,
-    "sessions": 160
+    "sessions": 161
    },
    {
     "date": "20261223",
-    "users": 10,
-    "pageviews": 26,
-    "sessions": 14
+    "users": 74,
+    "pageviews": 199,
+    "sessions": 88
    }
   ],
-  "total_users": 13756,
-  "total_pageviews": 45640,
-  "total_sessions": 16638
+  "total_users": 13820,
+  "total_pageviews": 45813,
+  "total_sessions": 16713
  },
  "gsc": {
   "daily": [

@@ -1119,24 +1119,24 @@
   "home_slug": "kyoto-joshi",
   "away_slug": "kobe-jogakuin",
   "venue": "鶴見緑地スタジアム",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 31,
+  "away_score": 3,
   "note": ""
  },
  {
-  "id": "2026-12-06-2buburokku5kurai-vs-oosakakokusaidaigaku-3busougou3kurai",
+  "id": "2026-12-06-oosakakyouikudaigaku-2buburokku5kurai-vs-oosakakokusaidaigaku-3busougou3kurai",
   "date": "2026-12-06",
   "time": "10:00",
   "category": "プレーオフ",
-  "home": "(2部ブロック5位)",
+  "home": "大阪教育大学(2部ブロック5位)",
   "away": "大阪国際大学(3部総合3位)",
-  "home_slug": "2buburokku5kurai",
+  "home_slug": "oosakakyouikudaigaku-2buburokku5kurai",
   "away_slug": "oosakakokusaidaigaku-3busougou3kurai",
   "venue": "宝ヶ池球技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 9,
+  "away_score": 6,
   "note": ""
  },
  {
@@ -1149,9 +1149,9 @@
   "home_slug": "kyoutokougeisen-idaigaku-2buburokku6kurai",
   "away_slug": "doushishajoshidaigaku-3busougou2kurai",
   "venue": "宝ヶ池球技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 8,
+  "away_score": 6,
   "note": ""
  },
  {
@@ -1164,9 +1164,9 @@
   "home_slug": "koubejogakuindaigaku-2buburokku7kurai",
   "away_slug": "oosakakouritsudaigaku-3busougou1kurai",
   "venue": "宝ヶ池球技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 6,
+  "away_score": 23,
   "note": ""
  }
 ]
