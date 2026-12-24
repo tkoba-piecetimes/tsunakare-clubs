@@ -827,14 +827,14 @@
    },
    {
     "date": "20261225",
-    "users": 5,
-    "pageviews": 6,
-    "sessions": 5
+    "users": 8,
+    "pageviews": 10,
+    "sessions": 9
    }
   ],
-  "total_users": 13931,
-  "total_pageviews": 46069,
-  "total_sessions": 16849
+  "total_users": 13934,
+  "total_pageviews": 46073,
+  "total_sessions": 16853
  },
  "gsc": {
   "daily": [
