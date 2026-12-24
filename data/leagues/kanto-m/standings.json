@@ -475,16 +475,16 @@
   {
    "team": "大東文化大学",
    "slug": "daitobunka",
-   "points": 7,
-   "games": 5,
-   "wins": 2,
+   "points": 10,
+   "games": 6,
+   "wins": 3,
    "draws": 1,
    "losses": 2,
-   "gf": 30,
+   "gf": 48,
    "ga": 35,
    "rank": 4,
-   "goal_diff": "-5",
-   "goals_for": 30
+   "goal_diff": "+13",
+   "goals_for": 48
   },
   {
    "team": "東京経済大学",
@@ -518,14 +518,14 @@
    "team": "城西・関東学院",
    "slug": "josai-kantogakuin",
    "points": 0,
-   "games": 5,
+   "games": 6,
    "wins": 0,
    "draws": 0,
-   "losses": 5,
+   "losses": 6,
    "gf": 9,
-   "ga": 73,
+   "ga": 91,
    "rank": 7,
-   "goal_diff": "-64",
+   "goal_diff": "-82",
    "goals_for": 9
   }
  ]

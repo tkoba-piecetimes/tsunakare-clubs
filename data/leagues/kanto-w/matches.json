@@ -1794,9 +1794,9 @@
   "home_slug": "dokkyo",
   "away_slug": "seishin-joshi",
   "venue": "大井ふ頭中央海浜公園ホッケー競技場サブピッチ",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 16,
+  "away_score": 2,
   "note": "3部4部入れ替え戦"
  },
  {
@@ -1839,9 +1839,9 @@
   "home_slug": "meijigakuin",
   "away_slug": "nihon-joshi",
   "venue": "明治学院大学戸塚グラウンド",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 11,
+  "away_score": 10,
   "note": "2部3部入れ替え戦"
  },
  {
@@ -1854,9 +1854,9 @@
   "home_slug": "komazawa",
   "away_slug": "kyoritsu-joshi",
   "venue": "東京大学駒場第2グラウンド",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 11,
+  "away_score": 8,
   "note": "2部3部入れ替え戦"
  }
 ]

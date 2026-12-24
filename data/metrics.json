@@ -821,14 +821,14 @@
    },
    {
     "date": "20261224",
-    "users": 8,
-    "pageviews": 21,
-    "sessions": 9
+    "users": 54,
+    "pageviews": 120,
+    "sessions": 68
    }
   ],
-  "total_users": 13863,
-  "total_pageviews": 45916,
-  "total_sessions": 16761
+  "total_users": 13909,
+  "total_pageviews": 46015,
+  "total_sessions": 16820
  },
  "gsc": {
   "daily": [
