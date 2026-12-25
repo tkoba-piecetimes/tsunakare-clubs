@@ -821,20 +821,20 @@
    },
    {
     "date": "20261224",
-    "users": 71,
+    "users": 70,
     "pageviews": 168,
     "sessions": 92
    },
    {
     "date": "20261225",
-    "users": 13,
-    "pageviews": 42,
-    "sessions": 15
+    "users": 78,
+    "pageviews": 199,
+    "sessions": 91
    }
   ],
-  "total_users": 13939,
-  "total_pageviews": 46105,
-  "total_sessions": 16859
+  "total_users": 14003,
+  "total_pageviews": 46262,
+  "total_sessions": 16935
  },
  "gsc": {
   "daily": [
