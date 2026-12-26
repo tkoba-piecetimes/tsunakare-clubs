@@ -829,18 +829,18 @@
     "date": "20261225",
     "users": 303,
     "pageviews": 735,
-    "sessions": 338
+    "sessions": 340
    },
    {
     "date": "20261226",
-    "users": 8,
-    "pageviews": 14,
-    "sessions": 11
+    "users": 51,
+    "pageviews": 121,
+    "sessions": 63
    }
   ],
-  "total_users": 14236,
-  "total_pageviews": 46812,
-  "total_sessions": 17193
+  "total_users": 14279,
+  "total_pageviews": 46919,
+  "total_sessions": 17247
  },
  "gsc": {
   "daily": [
