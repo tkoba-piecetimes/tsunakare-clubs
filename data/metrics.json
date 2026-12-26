@@ -833,14 +833,14 @@
    },
    {
     "date": "20261226",
-    "users": 51,
-    "pageviews": 121,
-    "sessions": 63
+    "users": 75,
+    "pageviews": 159,
+    "sessions": 95
    }
   ],
-  "total_users": 14279,
-  "total_pageviews": 46919,
-  "total_sessions": 17247
+  "total_users": 14303,
+  "total_pageviews": 46957,
+  "total_sessions": 17279
  },
  "gsc": {
   "daily": [
