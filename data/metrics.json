@@ -845,14 +845,14 @@
    },
    {
     "date": "20261228",
-    "users": 8,
-    "pageviews": 19,
-    "sessions": 10
+    "users": 60,
+    "pageviews": 147,
+    "sessions": 81
    }
   ],
-  "total_users": 14468,
-  "total_pageviews": 47351,
-  "total_sessions": 17475
+  "total_users": 14520,
+  "total_pageviews": 47479,
+  "total_sessions": 17546
  },
  "gsc": {
   "daily": [
