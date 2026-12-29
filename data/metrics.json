@@ -851,14 +851,14 @@
    },
    {
     "date": "20261229",
-    "users": 16,
-    "pageviews": 38,
-    "sessions": 19
+    "users": 56,
+    "pageviews": 143,
+    "sessions": 67
    }
   ],
-  "total_users": 14565,
-  "total_pageviews": 47573,
-  "total_sessions": 17603
+  "total_users": 14605,
+  "total_pageviews": 47678,
+  "total_sessions": 17651
  },
  "gsc": {
   "daily": [
