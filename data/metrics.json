@@ -857,14 +857,14 @@
    },
    {
     "date": "20261230",
-    "users": 11,
-    "pageviews": 17,
-    "sessions": 11
+    "users": 49,
+    "pageviews": 95,
+    "sessions": 56
    }
   ],
-  "total_users": 14640,
-  "total_pageviews": 47760,
-  "total_sessions": 17695
+  "total_users": 14678,
+  "total_pageviews": 47838,
+  "total_sessions": 17740
  },
  "gsc": {
   "daily": [
