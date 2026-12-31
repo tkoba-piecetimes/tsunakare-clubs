@@ -866,11 +866,17 @@
     "users": 58,
     "pageviews": 150,
     "sessions": 66
+   },
+   {
+    "date": "20270101",
+    "users": 4,
+    "pageviews": 20,
+    "sessions": 4
    }
   ],
-  "total_users": 14761,
-  "total_pageviews": 48075,
-  "total_sessions": 17837
+  "total_users": 14765,
+  "total_pageviews": 48095,
+  "total_sessions": 17841
  },
  "gsc": {
   "daily": [
