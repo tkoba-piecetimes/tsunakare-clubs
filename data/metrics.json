@@ -863,14 +863,14 @@
    },
    {
     "date": "20261231",
-    "users": 7,
-    "pageviews": 18,
-    "sessions": 8
+    "users": 42,
+    "pageviews": 121,
+    "sessions": 46
    }
   ],
-  "total_users": 14710,
-  "total_pageviews": 47943,
-  "total_sessions": 17779
+  "total_users": 14745,
+  "total_pageviews": 48046,
+  "total_sessions": 17817
  },
  "gsc": {
   "daily": [
