@@ -384,9 +384,9 @@
   "home_slug": "nagoya",
   "away_slug": "nanzan",
   "venue": "朝宮公園陸上競技場",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 10,
+  "away_score": 3,
   "note": ""
  }
 ]
