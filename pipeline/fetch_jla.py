@@ -16,6 +16,7 @@ from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 
+from report import report_failure
 from team_slugs import slug_for
 
 SHEET_ID = "1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw"
@@ -179,7 +180,23 @@ def build_teams(matches: list[dict]) -> dict[str, dict]:
     }
 
 
-def main() -> None:
+def shrink_reason(out_dir: Path, matches: list[dict]) -> str | None:
+    """前回の半分未満（0件を含む）なら理由を返す。前回が無い・シーズンが替わった直後は比べない。"""
+    old_path, meta_path = out_dir / "matches.json", out_dir / "meta.json"
+    if not old_path.exists():
+        return None
+    if meta_path.exists() and json.loads(meta_path.read_text(encoding="utf-8")).get("season_year", SEASON_YEAR) != SEASON_YEAR:
+        return None
+    old = json.loads(old_path.read_text(encoding="utf-8"))
+    scored = lambda ms: sum(1 for m in ms if m.get("home_score") is not None)
+    for label, before, after in (("試合", len(old), len(matches)), ("結果", scored(old), scored(matches))):
+        if after * 2 < before:
+            return f"{label}が{before}件から{after}件に減りました"
+    return None
+
+
+def main() -> int:
+    failures: list[str] = []
     ok = 0
     for code, cfg in LEAGUES.items():
         out_dir = DATA_DIR / code
@@ -187,10 +204,11 @@ def main() -> None:
             rows = fetch_csv(cfg["gid"])
             matches, league_title, updated_at = parse_results(rows)
         except Exception as e:
-            if (out_dir / "matches.json").exists():
-                print(f"{code}: fetch失敗のため既存データを維持 ({e})", file=sys.stderr)
-                continue
-            print(f"{code}: fetch失敗・既存データなし ({e})", file=sys.stderr)
+            failures.append(f"{code}: 取得失敗 ({e})")
+            continue
+        reason = shrink_reason(out_dir, matches)
+        if reason:
+            failures.append(f"{code}: {reason}")
             continue
         if not matches:
             print(f"{code}: 試合データ0件のためスキップ", file=sys.stderr)
@@ -222,7 +240,10 @@ def main() -> None:
               f"チーム{len(teams)} ブロック{len(standings)} 更新{updated_at}")
         ok += 1
     print(f"done: {ok}/{len(LEAGUES)} leagues")
+    if failures:
+        report_failure("ラクロスのリーグ戦の取り込み失敗", "前回の内容を残します: " + " / ".join(failures))
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

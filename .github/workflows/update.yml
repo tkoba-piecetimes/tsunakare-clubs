@@ -33,9 +33,14 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install pykakasi google-auth requests
+      # 取り込みは失敗しても前回の内容で生成・公開まで進め、最後の手順でジョブを失敗にする
       - name: Fetch JLA data
+        id: league
+        continue-on-error: true
         run: python pipeline/fetch_jla.py
       - name: Fetch national tournament (全日本大学選手権・JLA大会ページ。失敗時は前回の内容を残す)
+        id: national
+        continue-on-error: true
         run: python pipeline/fetch_national.py
       - id: auth
         name: Authenticate to Google Cloud (Workload Identity, keyless)
@@ -44,6 +49,8 @@ jobs:
           workload_identity_provider: projects/204314315704/locations/global/workloadIdentityPools/github-actions-pool/providers/github-actions
           service_account: lacrossemania-metrics-reader@planar-acronym-505101-h5.iam.gserviceaccount.com
       - name: Fetch metrics (GA4 / Search Console)
+        id: metrics
+        continue-on-error: true
         run: python pipeline/fetch_metrics.py
       - name: Generate articles (結果まとめ・シーズン記録、1回の実行で最大2件)
         run: python pipeline/generate_articles.py
@@ -130,3 +137,12 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ${{ steps.artifact.outputs.name }}
+      - name: Fail the job if a fetch failed
+        if: steps.league.outcome == 'failure' || steps.national.outcome == 'failure' || steps.metrics.outcome == 'failure'
+        env:
+          LEAGUE: ${{ steps.league.outcome }}
+          NATIONAL: ${{ steps.national.outcome }}
+          METRICS: ${{ steps.metrics.outcome }}
+        run: |
+          echo "取り込みに失敗しました（サイトは公開済み。失敗した分は前回の内容）。リーグ戦=$LEAGUE 全国大会=$NATIONAL 実績値=$METRICS"
+          exit 1

@@ -5,7 +5,8 @@ data/tournaments/national-2026.json に保存する。
 データ出典: JLA 大会ページ https://www.lacrosse.gr.jp/national/62684/ （1ページに男女の日程・対戦・スコアが載る）。
 続く全日本選手権大会A1（大学王者とクラブ王者の対戦）は https://www.lacrosse.gr.jp/national/63502/ を1回読む。
 
-失敗したとき（接続できない・形式が変わった・内容が食い違う）は、既存のJSONを書き換えずに終了する。
+失敗したとき（接続できない・形式が変わった・内容が食い違う・結果が前回より減った）は、
+既存のJSONを書き換えずに非0で終了する。
 ページには最後に取得できた内容と、その確認日時（as_of）が表示される。
 """
 import json
@@ -17,6 +18,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
+
+from report import report_failure
 
 JST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; LacrosseManiaBot/1.0)"
@@ -227,16 +230,17 @@ def parse_a1(html):
     teams = {}
     try:
         i = lines.index("クラブ王者")
-        j = lines.index("決定日", i)
-        # 決定日 → 女子 大学 クラブ 日付 → 男子 大学 クラブ 日付
-        k = j + 1
+        # 表は2つの形がある。「クラブ王者 大学王者」の見出し → 女子 クラブ 大学 → 男子 クラブ 大学
+        # それ以前の形: 決定日 → 女子 大学 クラブ 日付 → 男子 大学 クラブ 日付
+        club_first = lines[i + 1] == "大学王者"
+        k, width = (i + 2, 3) if club_first else (lines.index("決定日", i) + 1, 4)
         for g in ("女子", "男子"):
             if lines[k] != g:
                 raise ValueError("順番が違います")
-            u, c = lines[k + 1], lines[k + 2]
+            c, u = (lines[k + 1], lines[k + 2]) if club_first else (lines[k + 2], lines[k + 1])
             teams[g] = {"university": None if "決定次第" in u else u, "club": None if "決定次第" in c else c}
-            k += 4
-    except ValueError:
+            k += width
+    except (ValueError, IndexError):
         teams = {}
     place_name = re.sub(r"（[^）]*）$", "", place.group(1).strip())
     return {"name": name.group(1).strip(), "url": A1_URL,
@@ -258,13 +262,15 @@ def build(now, previous=None):
         ms = [{k: v for k, v in m.items() if k != "round"} for m in flat if m["round"] == name]
         rounds.append({"id": {"1回戦": "round1", "準決勝": "semifinal", "決勝": "final"}[name], "name": name,
                        "note": NOTES[name], "groups": [], "knockout": ms})
-    after = None
+    after, a1_error = None, None
     try:
         after = parse_a1(fetch(A1_URL))
+        if not after["teams"]:
+            a1_error = "出場チームの表を読めません"
     except Exception as e:  # 続く大会の読み取りは補助。失敗しても本体の更新は続ける
-        print(f"[warn] 全日本選手権A1のページを読めませんでした（前回の内容を使います）: {e}", file=sys.stderr)
+        a1_error = f"ページを読めません（前回の内容を使います）: {e}"
         after = (previous or {}).get("after")
-    return {
+    data = {
         "id": "national-2026",
         "name": "ラクロス全日本大学選手権大会",
         "nickname": "全日本大学選手権",
@@ -278,6 +284,9 @@ def build(now, previous=None):
         "entrants": entrants,
         "after": after,
     }
+    if a1_error:
+        data["a1_error"] = a1_error   # main() が取り出して失敗として出す（JSONには書かない）
+    return data
 
 
 def finished(data):
@@ -289,6 +298,10 @@ def finished(data):
         return done and all(v.get("university") for v in teams.values()) and len(teams) == 2
     except Exception:
         return False
+
+
+def scored(data):
+    return sum(1 for r in data.get("rounds", []) for m in r["knockout"] if m.get("home_score") is not None)
 
 
 def main(now=None):
@@ -304,14 +317,25 @@ def main(now=None):
     now = now or datetime.now(JST)
     try:
         data = build(now, previous)
+        # 結果の見出しが変わると、例外にならず全試合が結果なしになる
+        if previous and scored(data) < scored(previous):
+            raise ValueError(f"結果のある試合が{scored(previous)}件から{scored(data)}件に減りました")
     except Exception as e:  # 取得・解析の失敗時は既存のJSONを残す
-        print(f"[warn] 全日本大学選手権のデータ取得に失敗。前回の内容を残します: {e}", file=sys.stderr)
-        return
+        report_failure("ラクロス全日本大学選手権の取り込み失敗", f"全日本大学選手権のデータ取得に失敗。前回の内容を残します: {e}")
+        return 1
+    # A1の出場校の表が読めなくなったときは、前回の出場校を消さない
+    old_teams = ((previous or {}).get("after") or {}).get("teams")
+    if old_teams and data.get("after") and not data["after"].get("teams"):
+        data["after"]["teams"] = old_teams
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    a1_error = data.pop("a1_error", None)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     played = sum(1 for r in data["rounds"] for m in r["knockout"] if m["home_score"] is not None)
     print(f"[national] 14試合（結果あり{played}）・出場{len(data['entrants'])}チームを保存（確認 {data['as_of']}）")
+    if a1_error:
+        report_failure("全日本選手権A1の取り込み失敗", a1_error)
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

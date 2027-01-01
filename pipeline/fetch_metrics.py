@@ -11,6 +11,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from report import report_failure
+
 RELEASE_DATE = "2026-08-09"  # lacrossemania.jp 公開日
 GA4_PROPERTY_ID = "549194490"
 GSC_SITE = "sc-domain:lacrossemania.jp"
@@ -18,7 +20,7 @@ GSC_SITE = "sc-domain:lacrossemania.jp"
 OUT = Path(__file__).resolve().parent.parent / "data" / "metrics.json"
 
 
-def main() -> None:
+def main() -> int | None:
     if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
         print("GOOGLE_APPLICATION_CREDENTIALS未設定のためメトリクス取得をスキップ")
         return
@@ -33,6 +35,8 @@ def main() -> None:
     session = AuthorizedSession(creds)
     today = date.today().isoformat()
     metrics = {"updated_at": today, "release_date": RELEASE_DATE}
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    failures = []
 
     # ---- GA4 Data API
     try:
@@ -64,7 +68,7 @@ def main() -> None:
         }
         print(f"GA4: {len(daily)}日分 users計{metrics['ga']['total_users']}")
     except Exception as e:
-        print(f"[warn] GA4取得失敗: {e}", file=sys.stderr)
+        failures.append(("ga", f"GA4取得失敗: {e}"))
 
     # ---- Search Console API
     try:
@@ -99,11 +103,20 @@ def main() -> None:
         metrics["gsc"] = gsc
         print(f"GSC: {len(daily)}日分 clicks計{gsc['total_clicks']}")
     except Exception as e:
-        print(f"[warn] GSC取得失敗: {e}", file=sys.stderr)
+        failures.append(("gsc", f"GSC取得失敗: {e}"))
 
+    # 取れなかった側は前回の値を残す。更新日も前回のままにする
+    for key, _ in failures:
+        if key in previous:
+            metrics[key] = previous[key]
+    if failures:
+        metrics["updated_at"] = previous.get("updated_at", today)
     OUT.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK: {OUT}")
+    if failures:
+        report_failure("実績値の取り込み失敗", " / ".join(msg for _, msg in failures))
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
