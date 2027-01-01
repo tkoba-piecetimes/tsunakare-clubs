@@ -869,14 +869,14 @@
    },
    {
     "date": "20270101",
-    "users": 7,
-    "pageviews": 24,
-    "sessions": 7
+    "users": 33,
+    "pageviews": 70,
+    "sessions": 37
    }
   ],
-  "total_users": 14768,
-  "total_pageviews": 48099,
-  "total_sessions": 17844
+  "total_users": 14794,
+  "total_pageviews": 48145,
+  "total_sessions": 17874
  },
  "gsc": {
   "daily": [
