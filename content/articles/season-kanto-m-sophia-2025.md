@@ -26,6 +26,8 @@ cta: sponsor
 - 戦績: 2勝1分3敗
 - 得失点差: +18
 
+10月5日に24-0で勝利した玉川・関東学院・淑徳の2025年シーズンの全試合結果と最終成績は、[玉川・関東学院・淑徳のシーズン記録（第37回関東学生ラクロスリーグ戦 男子）](../season-kanto-m-tamagawa-kantogakuin-shukutoku-2025/index.html)にまとめています。<!-- index-lane-link -->
+
 ## 出典
 
 - [公益社団法人日本ラクロス協会](https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/)

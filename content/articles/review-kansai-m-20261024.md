@@ -30,6 +30,8 @@ cta: sponsor
 | 6 | [京都工芸繊維大学](../../kansai-m/clubs/kyoutokougeisen-i/index.html) | 3 | -13 |
 | 7 | [神戸学院大学](../../kansai-m/clubs/koubegakuin/index.html) | 3 | -17 |
 
+1部・2部の順位が動き始めた10月10日～12日の試合結果は、[第36回関西学生ラクロスリーグ戦 男子 10月10日～12日の結果まとめ](../review-kansai-m-20261010/index.html)で振り返れます。<!-- index-lane-link -->
+
 ## 出典
 
 - [公益社団法人日本ラクロス協会](https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/)

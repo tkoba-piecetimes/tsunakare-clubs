@@ -39,6 +39,8 @@ cta: sponsor
 | 2 | [大阪公立大学](../../kansai-m/clubs/osaka-metropolitan/index.html) | 6 | -2 |
 | 3 | [大阪教育大学](../../kansai-m/clubs/oosakakyouiku/index.html) | 0 | -17 |
 
+1部の上位争いを含む10月10日～12日の試合結果と順位表は、[第36回関西学生ラクロスリーグ戦 男子 10月10日～12日の結果まとめ](../review-kansai-m-20261010/index.html)で確認できます。<!-- index-lane-link -->
+
 ## 出典
 
 - [公益社団法人日本ラクロス協会](https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/)

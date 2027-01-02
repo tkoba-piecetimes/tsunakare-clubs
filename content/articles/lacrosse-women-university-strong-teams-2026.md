@@ -193,6 +193,8 @@ cta: sponsor
 
 強豪校の見分け方を整理した[大学ラクロスの「強豪校」はどう見分ける？](../lacrosse-university-strength-guide/index.html)、進学先選びの視点をまとめた[女子ラクロスを大学で始めたい人の部活選び](../lacrosse-women-university-choice-guide/index.html)、会場での楽しみ方を紹介する[観戦ガイド](../lacrosse-spectator-guide/index.html)もあわせてご覧ください。
 
+女子ラクロスの部員数や女子チーム数の増減を知りたい方は、[ラクロス部は女子の方が多い？女子部員・女子チームの数と増減をJLA資料で確認](../lacrosse-women-participation-trend/index.html)もあわせて確認してください。<!-- index-lane-link -->
+
 ## よくある質問
 
 ### 女子ラクロスで一番強い大学はどこ？

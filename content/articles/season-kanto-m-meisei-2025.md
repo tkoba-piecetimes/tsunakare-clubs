@@ -26,6 +26,8 @@ cta: sponsor
 - 戦績: 1勝0分4敗
 - 得失点差: -16
 
+8月3日に1-0で勝利した成城大学のシーズン全試合結果と最終成績は、[成城大学の2025年シーズン記録（関東学生ラクロスリーグ戦 男子）](../season-kanto-m-seijo-2025/index.html)にまとめています。<!-- index-lane-link -->
+
 ## 出典
 
 - [公益社団法人日本ラクロス協会](https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/)
