@@ -875,14 +875,14 @@
    },
    {
     "date": "20270102",
-    "users": 3,
-    "pageviews": 12,
-    "sessions": 4
+    "users": 10,
+    "pageviews": 43,
+    "sessions": 11
    }
   ],
-  "total_users": 14814,
-  "total_pageviews": 48205,
-  "total_sessions": 17898
+  "total_users": 14821,
+  "total_pageviews": 48236,
+  "total_sessions": 17905
  },
  "gsc": {
   "daily": [
@@ -1749,15 +1749,21 @@
     "clicks": 41,
     "impressions": 843,
     "position": 6.1
+   },
+   {
+    "date": "2026-12-31",
+    "clicks": 33,
+    "impressions": 810,
+    "position": 6.7
    }
   ],
-  "total_clicks": 9881,
-  "total_impressions": 118656,
+  "total_clicks": 9914,
+  "total_impressions": 119466,
   "top_queries": [
    {
     "query": "ラクロス 大学 関東 順位",
-    "clicks": 388,
-    "impressions": 1150
+    "clicks": 389,
+    "impressions": 1152
    },
    {
     "query": "ラクロスマニア",
@@ -1767,22 +1773,22 @@
    {
     "query": "ラクロス 大学 ランキング 男子",
     "clicks": 116,
-    "impressions": 420
+    "impressions": 421
    },
    {
     "query": "ラクロス ルール",
     "clicks": 115,
-    "impressions": 2952
+    "impressions": 2974
    },
    {
     "query": "ラクロス 大学 ランキング 関西",
-    "clicks": 68,
-    "impressions": 264
+    "clicks": 69,
+    "impressions": 266
    },
    {
     "query": "ラクロス 大学 ランキング 女子",
     "clicks": 65,
-    "impressions": 638
+    "impressions": 639
    },
    {
     "query": "ラクロス 関東 学生 リーグ 2026 結果",
@@ -1792,7 +1798,7 @@
    {
     "query": "ラクロス 関東学生リーグ 2026",
     "clicks": 53,
-    "impressions": 521
+    "impressions": 523
    },
    {
     "query": "関東学生 ラクロス 1部女子",
@@ -1801,8 +1807,8 @@
    },
    {
     "query": "大学 ラクロス ランキング",
-    "clicks": 44,
-    "impressions": 126
+    "clicks": 46,
+    "impressions": 129
    }
   ]
  }
